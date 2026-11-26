@@ -1,0 +1,41 @@
+{
+  "name": "@kurage/markdown-react-editor",
+  "version": "0.1.0",
+  "description": "Reusable React Markdown editor",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./context": {
+      "types": "./dist/context/index.d.ts",
+      "import": "./dist/context/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b && cp components/editor.main.xcss dist/components/"
+  },
+  "dependencies": {
+    "@kurage/markdown-core": "workspace:^",
+    "@monaco-editor/react": "^4.7.0",
+    "eastasianwidth": "^0.3.0",
+    "monaco-editor": "^0.57.0",
+    "react-shadow": "^20.6.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "typescript": "^5.8.2"
+  }
+}

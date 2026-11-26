@@ -21,12 +21,13 @@
   },
   "include": [
     "src/**/*"                     // 対象とするソースファイル
-  ],
+, "../markdown-react-editor/components/MarkdownViewer.tsx", "../markdown-react-editor/components/useEditorInterlocking.tsx"  ],
   "exclude": [
     "node_modules/**/*"
   ],
   
   "references": [
     { "path": "../markdown-core" },
+    { "path": "../markdown-react-editor" },
   ]
 }

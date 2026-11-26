@@ -1,5 +1,5 @@
 import { IAppContext, IDisposable } from '@kurage/markdown-core';
-import { registerMarkdownViewer, scrollToLineNumber } from './markdown-react-editor/parser';
+import { registerMarkdownViewer, scrollToLineNumber } from '@kurage/markdown-react-editor';
 //import { EventBlocker } from './components/EventBlocker';
 
 

@@ -1,6 +1,5 @@
 
-export * from './markdown-react-editor/context';
-export * from './components';
+//export * from '@kurage/markdown-react-editor';
 
 
 import { registerBlockType } from '@wordpress/blocks';
@@ -16,7 +15,7 @@ import metadata from './block.json';
 // @ts-ignore
 import { ReactComponent as M } from './m.svg';
 
-// @ts-ignore
+// @ts-ignor
 registerBlockType( metadata.name, {
 
 	edit: Edit,
@@ -30,7 +29,6 @@ registerBlockType( metadata.name, {
 
 
 export const x = 3;
-
 
 
 

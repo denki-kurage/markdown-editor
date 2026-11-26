@@ -1,14 +1,15 @@
 import { CheckboxControl } from "@wordpress/components";
 import { BaseConfiguration, ExMarkdownCore, ExtensionConfigStorageHelper } from "@kurage/markdown-core-extensions";
-import { ExtensionSettingsProps } from "./ExtensionSettingsProps";
+import { ExtensionSettingsProps } from "@kurage/markdown-react-editor";
 
 export const TOKEN_EXPLORER = 'markdown_block_editor_.Core.TokenExplorer';
 
 
-export const ExtensionSettings = ({configurations, extensionContexts}: ExtensionSettingsProps) =>
+export const ExtensionSettings = ({ extensionContexts }: ExtensionSettingsProps) =>
 {
-    const { appContext } = extensionContexts;
-    const { configurationStorage, markdownCore } = appContext;
+    const { coreContext } = extensionContexts;
+    const { configurationStorage, coreSession } = coreContext;
+    const { markdownCore } = coreSession!;
 
     const exc = (markdownCore as ExMarkdownCore).configurations;
     const autoFormatter = exc.autoFormatter;

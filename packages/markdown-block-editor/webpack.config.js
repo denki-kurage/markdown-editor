@@ -2,7 +2,6 @@ const defaultConfig = require('@wordpress/scripts/config/webpack.config')
 const path = require('path');
 
 
-console.log(defaultConfig.plugins)
 
 module.exports = {
     ...defaultConfig,

@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useMemo, useRef } from "@wordpress/element";
-import { useMarkdownTokenContext } from "../markdown-react-editor/context/markdown-token-context";
-import { parseEditMarkdown } from "../markdown-react-editor/parser";
-import { IToken } from "@kurage/markdown-core";
-import { applyFilters, doAction } from "@wordpress/hooks";
-import { DefaultLoading } from "../markdown-react-editor/components/Loading";
-import { useThemes } from "../markdown-react-editor/hooks";
-import { useMarkdownEditorStateContext } from "../markdown-react-editor/context/markdown-editor-state-context";
+import { useMarkdownTokenContext } from "../context/markdown-token-context";
 
-const getDoms = (iframe: HTMLIFrameElement|undefined|null) =>
+import { useCallback, useEffect, useRef } from "react";
+import { useMarkdownEditorStateContext } from "../context/markdown-editor-state-context";
+import { useThemes } from "../hooks";
+import { parseEditMarkdown } from "../parser";
+import { DefaultLoading } from "./Loading";
+import { MarkdownViewerProps } from "./EditorType";
+
+export const getDoms = (iframe: HTMLIFrameElement|undefined|null) =>
 {
     const win = iframe?.contentWindow;
     const doc = (iframe?.contentDocument ?? iframe?.contentWindow?.document);
     return { iframe, win, doc };
 }
 
-const createCssLinkElement = (href: string) =>
+export const createCssLinkElement = (href: string) =>
 {
     const link = document.createElement("link");
     link.rel = "stylesheet";
@@ -23,7 +23,7 @@ const createCssLinkElement = (href: string) =>
     return link;
 }
 
-const createJsScriptElement = (src: string) =>
+export const createJsScriptElement = (src: string) =>
 {
     const script = document.createElement("script");
     script.type = "text/javascript";
@@ -31,11 +31,10 @@ const createJsScriptElement = (src: string) =>
     return script;
 }
 
-export const MarkdownViewer = ({markdown, setWindow}: { markdown: string, setWindow: (win: Window) => void }) =>
+export const MarkdownViewer = ({ markdown, setWindow }: MarkdownViewerProps) =>
 {
     const { isEditing } = useMarkdownEditorStateContext();
     const tokenContext = useMarkdownTokenContext();
-    const { singleToken } = tokenContext;
     const { prismPath, adminPath } = useThemes();
 
     const frameRef = useRef<HTMLIFrameElement>(null);
@@ -53,7 +52,6 @@ export const MarkdownViewer = ({markdown, setWindow}: { markdown: string, setWin
             // @ts-ignore
             window.Prism?.highlightAllUnder(doc);
 
-            doAction('markdown_block_editor_dom_changed', doc, markdown, () => tokenContext);
         }
     
     }, [tokenContext]);
@@ -92,8 +90,6 @@ export const MarkdownViewer = ({markdown, setWindow}: { markdown: string, setWin
                 doc.head.appendChild(link);
             }
             
-
-            doAction('markdown_block_editor_header_initalize', doc);
         }
     }, [adminPath, prismPath]);
 
@@ -104,11 +100,11 @@ export const MarkdownViewer = ({markdown, setWindow}: { markdown: string, setWin
         {
             renderHtml(markdown, frameRef.current || undefined);
         }
-    }, [isEditing, frameRef.current]);
+    }, [isEditing, frameRef.current, markdown]); // added markdown to dependency array
 
     useEffect(() => {
         reloadHead(frameRef.current || undefined);
-    }, [prismPath, adminPath]);
+    }, [prismPath, adminPath, frameRef.current]); // added frameRef.current to dependency array
 
     useEffect(() => {
         const { win } = getDoms(frameRef.current);
@@ -117,25 +113,6 @@ export const MarkdownViewer = ({markdown, setWindow}: { markdown: string, setWin
             setWindow(win);
         }
     }, [frameRef.current]);
-
-
-
-    // 選択トークンの位置までスクロールとハイライト
-    useEffect(() => {
-        if(singleToken && frameRef.current)
-        {
-            const { doc } = getDoms(frameRef.current);
-            const execute = applyFilters(
-                'markdown_block_editor_single_token_changed',
-                (token: IToken, doc: Document) => () => {}
-            ) as any;
-
-            const dispose = execute(singleToken, doc);
-
-            return () => dispose();            
-        }
-    }, [singleToken]);
-
     
     return (
         <div>

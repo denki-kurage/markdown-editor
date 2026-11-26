@@ -5,6 +5,7 @@ dist/
 
 # pnpm modules
 .pnpm-store/
+dev-env/
 
 
 # Package specific builds

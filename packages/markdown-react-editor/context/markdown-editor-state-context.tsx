@@ -3,7 +3,7 @@ import { EventUpdateManager } from "@kurage/markdown-core";
 import { IMarkdownBlockEditorState } from "../type";
 import { useMarkdownEditorAttributeContext } from "./markdown-editor-attribute-context";
 import { useMarkdownCoreContext } from "./markdown-core-context";
-import { ContextProviderData, IContextService } from "./context-service";
+import { IContextData, IContextServices } from "./context-service";
 
 
 /**
@@ -30,29 +30,26 @@ const MarkdownEditorStateContext = createContext<MarkdownEditorStateContextType>
 export const useMarkdownEditorStateContext = () => useContext(MarkdownEditorStateContext);
 
 
+
 export type MarkdownEditorStateContextProviderProps =
 {
     children: React.ReactNode;
-    contextData: ContextProviderData;
-    contextService: IContextService;
+    contextServices: IContextServices;
     clientId: string;
     blockEditorProps: any;
 }
 export const MarkdownEditorStateContextProvider = ({
     children,
     clientId,
-    contextData,
-    contextService,
-    ...blockEditorProps
+    blockEditorProps
 }: MarkdownEditorStateContextProviderProps) =>
 {
-    const { editorState } = contextData;
-    const { setEditorState, deleteEditorState } = contextService;
     const { markdown } = useMarkdownEditorAttributeContext();
     const { settings } = useMarkdownCoreContext();
     const [isEditing, setIsEditing] = useState(false);
     const previewInterval = settings.previewInterval ?? 1000;
 
+    const [editorState, setEditorState] = useState(createInitialEditorState());
 
     const updater = useMemo<EventUpdateManager>(() => {
         const updater = new EventUpdateManager(previewInterval);
@@ -79,14 +76,23 @@ export const MarkdownEditorStateContextProvider = ({
         clientId,
         editorState,
         isEditing,
-        setEditorState: (es: Partial<IMarkdownBlockEditorState>) => setEditorState(clientId, es)
+        setEditorState: (es: Partial<IMarkdownBlockEditorState>) => setEditorState(prev => ({ ...prev, ...es }))
     };
-
-    useEffect(() => {
-        setEditorState(clientId, editorState);
-        return () => { deleteEditorState(clientId); }
-    }, [clientId])
 
     return <MarkdownEditorStateContext.Provider value={ctx}>{children}</MarkdownEditorStateContext.Provider>;
 }
+
+
+
+
+
+const createInitialEditorState = (): IMarkdownBlockEditorState => ({
+    extensionsData: {},
+    enabledSelectionsFilter: false,
+    enabledSelectionsFilterFillMode: false,
+    beginnerAssistOpened: false,
+    selections: [],
+    tokenTypes: [],
+    maximized: false
+});
 

@@ -1,9 +1,8 @@
-import { Button, CheckboxControl, Flex, FlexItem, Modal, RangeControl, SelectControl, Spinner, TextControl } from "@wordpress/components";
+import { Button, CheckboxControl, Flex, FlexItem, Modal, Panel, PanelBody, RangeControl, SelectControl, Spinner, TextControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { EditorSettingTemplateProps, SettingForms, IFormTemplates, OtherSettingTemplateProps, DialogTemplateProps, ControlForms, ControlPanelTemplateProps, LoadingProps } from "../markdown-react-editor/components/FormTemplates";
-import { useMemo, useState } from "react";
-import { DefaultControlPanel, DefaultDialogComponent, DefaultEditorSettingForm, DefaultOtherSettingsForm } from "../markdown-react-editor/components/DefaultForms";
-import { DefaultLoading, LoadingOverlay } from "../markdown-react-editor/components/Loading";
+import { EditorSettingTemplateProps, OtherSettingTemplateProps, DialogTemplateProps, ControlPanelTemplateProps, LoadingProps } from "@kurage/markdown-react-editor";
+import React, { ReactNode, useMemo, useState } from "react";
+import { LoadingOverlay } from "@kurage/markdown-react-editor";
 
 
 const fontFamilies = [
@@ -212,42 +211,12 @@ const InputBox = ({text, value, onChanged, onClicked}: InputBoxProps) =>
     );
 }
 
-
-const gutenForms: IFormTemplates = {
-    DialogTemplate: GutenDialogComponent,
-    EditorSettingComponent: GutenEditorSettings,
-    OtherSettingComponent: GutenOtherSettings,
-    ControlPanelComponent: GutenControlPanel,
-    LoadingComponent: GutenLoading
-}
-
-const defaultForms: IFormTemplates = {
-    DialogTemplate: DefaultDialogComponent,
-    EditorSettingComponent: DefaultEditorSettingForm,
-    OtherSettingComponent: DefaultOtherSettingsForm,
-    ControlPanelComponent: DefaultControlPanel,
-    LoadingComponent: DefaultLoading
-}
-
-export const EditorSettings = () =>
+export type GutenPanelComponentProps =
 {
-    return (
-        <div>
-            <SettingForms {...gutenForms} />
-            <div>-----------</div>
-            <SettingForms {...defaultForms} />
-        </div>
-    )
+    title: string;
+    children: ReactNode;
 }
-
-
-export const ControlPanels = () =>
+export const GutenPanelComponent = ({ title, children }: GutenPanelComponentProps) =>
 {
-    return (
-        <>
-            <ControlForms {...gutenForms} />
-            <div>-----------</div>
-            <ControlForms {...defaultForms} />
-        </>
-    )
+    return <PanelBody title={title}>{ children }</PanelBody>
 }

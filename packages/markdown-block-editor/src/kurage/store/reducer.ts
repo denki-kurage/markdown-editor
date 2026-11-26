@@ -1,7 +1,7 @@
 import { combineReducers } from "@wordpress/data";
-import { EditorState, IMarkdownBlockEditorInfo, IStoreState } from "../markdown-react-editor/type";
-import { ISettings } from "../markdown-react-editor/ISettings";
-import { ISettingOptions } from "../markdown-react-editor/ISettingOptions";
+import { EditorState, IMarkdownBlockEditorInfo, IStoreState } from "@kurage/markdown-react-editor";
+import { ISettings } from "@kurage/markdown-react-editor";
+import { ISettingOptions } from "@kurage/markdown-react-editor";
 
 
 const info = (state: IMarkdownBlockEditorInfo = { version: '0.1' }, action: any) =>
@@ -76,4 +76,3 @@ export const reducer = combineReducers({
 });
 
 export default reducer;
-

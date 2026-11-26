@@ -1,6 +1,6 @@
 import apiFetch from "@wordpress/api-fetch"
-import { IMarkdownBlockEditorState, IStoreState } from "../markdown-react-editor/type";
-import { ISettings } from "../markdown-react-editor/ISettings";
+import { IMarkdownBlockEditorState, IStoreState } from "@kurage/markdown-react-editor";
+import { ISettings } from "@kurage/markdown-react-editor";
 
 export const setInfoVersion = (version: string) =>
 {
@@ -77,7 +77,6 @@ export const updateSettings = (settings: Partial<ISettings>) => async (p: any) =
         dispatch.setStoreState({ isLoading: false, faultMessage: ex.message ?? '' } as IStoreState);
     }
 }
-
 
 
 

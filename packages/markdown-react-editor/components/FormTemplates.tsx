@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ISettings } from "../ISettings";
-import { useMarkdownCoreContext, useMarkdownCoreInstance, useMarkdownEditorAttributeContext, useMarkdownEditorContext, useMarkdownEditorStateContext } from "../..";
+import { useMarkdownCoreContext, useMarkdownCoreInstance, useMarkdownEditorAttributeContext, useMarkdownEditorComponentAdapter, useMarkdownEditorContext, useMarkdownEditorStateContext } from "../context";
 import { useComponentViewModels } from "./ComponentViewModelContext";
 import { ISettingOptions } from "../ISettingOptions";
 import { __ } from "../locale";
+import { ICommandItem } from "@kurage/markdown-core";
+import { ExtensionContexts, ExtensionSettingsProps, useExtensionContexts } from "../hooks";
 
 export type DialogTemplateProps =
 {
@@ -137,6 +139,18 @@ export type LoadingProps = {
     isLoading: boolean;
 }
 
+export type PanelProps =
+{
+    children: React.ReactNode;
+    title: string;
+}
+
+export type CommandToolbarProps =
+{
+    root: ICommandItem;
+}
+
+
 export interface IFormTemplates
 {
     DialogTemplate: React.ComponentType<DialogTemplateProps>;
@@ -144,23 +158,53 @@ export interface IFormTemplates
     OtherSettingComponent: React.ComponentType<OtherSettingTemplateProps>;
     ControlPanelComponent: React.ComponentType<ControlPanelTemplateProps>;
     LoadingComponent: React.ComponentType<LoadingProps>;
+    PanelComponent: React.ComponentType<PanelProps>;
+    ToolbarGroup: React.ComponentType<CommandToolbarProps>;
+    ExtensionSettingComponents: React.ComponentType<ExtensionSettingsProps>[];
 }
 
-export const SettingForms = ({ DialogTemplate, EditorSettingComponent, OtherSettingComponent }: IFormTemplates) =>
+export const useFormTemplates = () =>
 {
+    const extensionContext = useExtensionContexts();
+	const adapter = useMarkdownEditorComponentAdapter();
+
+	const formTemplates = useMemo(() => {
+		return adapter.getFormTemplates(extensionContext);
+	}, [extensionContext, adapter])
+	
+	return formTemplates;
+}
+
+
+export const SettingForms = () =>
+{
+    const formTemplates = useFormTemplates();
+	const { DialogTemplate, EditorSettingComponent, OtherSettingComponent, ExtensionSettingComponents } = formTemplates;
+    const extensionContexts = useExtensionContexts();
+    
     return (
         <>
             <EditorSettingTemplate ChildComponent={EditorSettingComponent} />
 
             <DialogTemplate label={__('Open Other Settings', 'markdown-block-editor')}>
-                <OtherSettingTemplate ChildComponent={OtherSettingComponent} />
+                <>
+                    <OtherSettingTemplate ChildComponent={OtherSettingComponent} />
+
+                    {
+                        ExtensionSettingComponents.map(ExtensionSetting => <ExtensionSetting extensionContexts={extensionContexts} />)
+                    }
+
+                </>
             </DialogTemplate>
         </>
     )
 }
 
-export const ControlForms = ({ ControlPanelComponent }: IFormTemplates) =>
+export const ControlForms = () =>
 {
+    const formTemplates = useFormTemplates();
+	const { ControlPanelComponent } = formTemplates;
+
     return (
         <>
             <ControlPanelTemplate ChildComponent={ControlPanelComponent} />

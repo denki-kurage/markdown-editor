@@ -2,7 +2,7 @@ import { IAppContext, IConfigurationStorage, MarkdownCore } from "@kurage/markdo
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { ISettings } from "../ISettings";
 import { ISettingOptions } from "../ISettingOptions";
-import { ContextProviderData, IContextService } from "./context-service";
+import { IContextData, IContextServices } from "./context-service";
 
 
 export type MarkdownCoreSession =
@@ -67,14 +67,14 @@ export const useMarkdownEditorContext = () => useMarkdownCoreSession().editorCon
 export type MarkdownCoreContextProviderProps =
 {
     children: React.ReactNode;
-    contextData: ContextProviderData;
-    contextService: IContextService;
+    contextData: IContextData;
+    contextServices: IContextServices;
 }
 
-export const MarkdownCoreContextProvider = ({ children, contextData, contextService }: MarkdownCoreContextProviderProps) =>
+export const MarkdownCoreContextProvider = ({ children, contextData, contextServices }: MarkdownCoreContextProviderProps) =>
 {
     const { settings, settingOptions, configurationStorage } = contextData;
-    const { createMarkdownCore } = contextService;
+    const { createMarkdownCore } = contextServices;
     const [ editorContext, setEditorContext ] = useState<IAppContext|undefined>();
     const updateEditorContext = useCallback((newContext?: IAppContext) => {
         setEditorContext(prev => {

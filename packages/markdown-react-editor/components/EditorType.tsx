@@ -9,3 +9,14 @@ export type MarkdownEditorComponentProps =
 
 export type MarkdownEditorComponent = (props: MarkdownEditorComponentProps) => JSX.Element;
 
+
+export interface MarkdownViewerProps
+{
+    markdown: string;
+    setWindow: (win: Window) => void;
+}
+
+export type MarkdownViewerComponent = (props: MarkdownViewerProps) => JSX.Element;
+
+
+

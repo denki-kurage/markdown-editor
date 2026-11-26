@@ -51,9 +51,6 @@ add_action(
 
 
 
-
-
-
 add_filter(
 	'markdown_block_editor_front_themes',
 	function ( $themes ) {
@@ -342,4 +339,3 @@ add_action(
 	}
 );
 
-//require_once 'extensions//markdown-block-editor-extensions.php';

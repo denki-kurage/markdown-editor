@@ -1,9 +1,9 @@
 import { Button, SelectControl, TextareaControl, TextControl } from "@wordpress/components"
-import { sortedCodeLanguages } from "../markdown-react-editor/CodeLanguages"
+import { sortedCodeLanguages } from "@kurage/markdown-react-editor"
 import { useMemo, useState } from "@wordpress/element"
 import { IToken, MarkdownParser } from "@kurage/markdown-core"
 import { __ } from "@wordpress/i18n"
-import { TokenEditorProps } from "../markdown-react-editor/IMarkdownEditorComponentAdapter"
+import { TokenEditorProps } from "@kurage/markdown-react-editor"
 
 
 export const TextTokenEditor = ({ token, contexts }: TokenEditorProps) =>

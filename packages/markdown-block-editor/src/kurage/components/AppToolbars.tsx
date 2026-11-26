@@ -13,20 +13,18 @@ import BlogCardGenerator from './dialogs/BlogCardGenerator';
 import { CommandToolbarGroup } from './CommandToolbarGroup';
 import ImageUploadEditor from './dialogs/ImageUploadEditor';
 import { LinkEditor } from './dialogs/LinkEditor';
-import { useExtensionContexts } from '../markdown-react-editor/hooks';
-import { useMarkdownEditorComponentAdapter } from '../markdown-react-editor/context/markdown-editor-component-adapter';
-import { filterActiveCommands } from '../markdown-react-editor/IMarkdownEditorComponentAdapter';
+import { MarkdownCommandType, useExtensionContexts } from '@kurage/markdown-react-editor';
+import { useMarkdownEditorComponentAdapter } from '@kurage/markdown-react-editor';
+import { filterActiveCommands } from '@kurage/markdown-react-editor';
 
 const AppToolbars = () => {
 	const contexts = useExtensionContexts();
 	const componentAdapter = useMarkdownEditorComponentAdapter();
 	const activeCommandItems = useMemo(() => {
-		const commands = componentAdapter.getToolbarCommandItems(contexts);
+		const commands = componentAdapter.getCommandItems(contexts, MarkdownCommandType.Toolbar);
 		return filterActiveCommands(commands);
 	}, [contexts, componentAdapter]);
-
 	
-
 	return (
 		<>
 			<BlockControls>
@@ -35,7 +33,7 @@ const AppToolbars = () => {
 						icon="media-default"
 						title={ __( 'Add Image', 'markdown-block-editor' ) }
 					>
-						{ close  => <ImageUploadEditor onExecuted={ close } />　}
+						{ close  => <ImageUploadEditor onExecuted={ close } /> }
 					</ToolbarDialog>
 					<ToolbarDialog
 						icon="archive"
@@ -54,7 +52,7 @@ const AppToolbars = () => {
 
 			<BlockControls>
 				{ activeCommandItems.map( ( item ) => (
-					<CommandToolbarGroup key={ item.name } groupRoot={ item } />
+					<CommandToolbarGroup key={ item.name } root={ item } />
 				) ) }
 			</BlockControls>
 		</>

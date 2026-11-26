@@ -3,8 +3,8 @@ import { Button, Modal, TextareaControl, TextControl } from "@wordpress/componen
 import { createContext, useCallback, useContext, useMemo, useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
 import { useEffect } from "@wordpress/element";
-import { ExtensionSettingsProps } from "./ExtensionSettingsProps";
 import { ExMarkdownCore } from "@kurage/markdown-core-extensions";
+import { ExtensionSettingsProps } from "@kurage/markdown-react-editor";
 
 type SnippetSettingsContextType = {
     snippets: ISnippet[];
@@ -31,9 +31,9 @@ export const useSnippetSettingsContext = () =>
     return context;
 }
 
-export const SnippetsSettings = ({configurations, extensionContexts}: ExtensionSettingsProps) =>
+export const SnippetsSettings = ({ extensionContexts }: ExtensionSettingsProps) =>
 {
-    const { markdownCore } = extensionContexts.appContext;
+    const { markdownCore } = extensionContexts.coreContext.coreSession!;
     const markdownCoreEx = markdownCore as ExMarkdownCore;
     
     const snippets = markdownCoreEx.getConfigurationHelper().getSnippets();

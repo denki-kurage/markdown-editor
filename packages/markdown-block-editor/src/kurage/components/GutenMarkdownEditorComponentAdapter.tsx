@@ -1,7 +1,9 @@
 import { ICommandItem } from "@kurage/markdown-core";
-import { ExtensionContexts } from "../markdown-react-editor/hooks";
+import { ExtensionContexts, IFormTemplates } from "@kurage/markdown-react-editor";
 import { CodeTokenEditor, HeadingTokenEditor, ResourceTokenEditor, TableTokenEditor, TextTokenEditor } from "./token-editors";
-import { MarkdownEditorComponentAdapter, TokenEditorComponentItem } from "../markdown-react-editor/IMarkdownEditorComponentAdapter";
+import { MarkdownEditorComponentAdapter, TokenEditorComponentItem } from "@kurage/markdown-react-editor";
+import { GutenControlPanel, GutenDialogComponent, GutenEditorSettings, GutenLoading, GutenOtherSettings, GutenPanelComponent } from "./GutenEditorSettings";
+import { CommandToolbarGroup } from "./CommandToolbarGroup";
 
 
 // Gutenberg-specific integration: move this section when extracting the Gutenberg version.
@@ -18,17 +20,37 @@ const defaultTokenEditorComponentInfos: TokenEditorComponentItem[] = [
 
 
 
+
+
 export class GutenMarkdownEditorComponentAdapter extends MarkdownEditorComponentAdapter
 {
+    public getFormTemplates(contexts: ExtensionContexts): IFormTemplates
+    {
+        return {
+            DialogTemplate: GutenDialogComponent,
+            EditorSettingComponent: GutenEditorSettings,
+            OtherSettingComponent: GutenOtherSettings,
+            ControlPanelComponent: GutenControlPanel,
+            LoadingComponent: GutenLoading,
+            PanelComponent: GutenPanelComponent,
+            ToolbarGroup: CommandToolbarGroup,
+            ExtensionSettingComponents: []
+        }
+    }
+
     public getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
     {
         return [...defaultTokenEditorComponentInfos];
     }
 
 
-    public getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[]
+    protected getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[]
     {
         return [];
-        //const commands = applyFilters('markdown_block_editor_get_inspector_commands', rootCommandItem, contexts.coreContext) ?? [];
+    }
+
+    protected getToolbarCommandItems(contexts: ExtensionContexts): ICommandItem[]
+    {
+        return [];
     }
 }

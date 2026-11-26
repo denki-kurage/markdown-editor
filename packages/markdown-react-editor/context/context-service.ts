@@ -2,40 +2,38 @@ import { IAppContext, IConfigurationStorage, MarkdownCore } from "@kurage/markdo
 import { ISettingOptions } from "../ISettingOptions";
 import { ISettings } from "../ISettings";
 import { IMarkdownBlockEditorState } from "../type";
+import { IMarkdownEditorComponentAdapter } from "../IMarkdownEditorComponentAdapter";
 
 
-export type ContextProviderData =
+export interface IContextData
 {
     attributes: MarkdownDocumentAttributes;
     settings: ISettings;
     settingOptions: ISettingOptions;
-    editorState: IMarkdownBlockEditorState;
     configurationStorage: IConfigurationStorage;
 }
 
-export interface IContextService
+export interface IContextServices
 {
     createMarkdownCore: (editorContext: IAppContext, configurationStorage: IConfigurationStorage) => MarkdownCore;
-    setEditorState(clientId: string, editorState: Partial<IMarkdownBlockEditorState>): void;
-    deleteEditorState(clientId: string): void;
+    createComponentAdapter: () => IMarkdownEditorComponentAdapter;
     parseSaveMarkdown(markdown: string): string;
     standardizeReturnKey: (markdown: string) => string;
     updateAttributes: (attributes: Partial<MarkdownDocumentAttributes>) => void;
-    
+    localizedText: (text: string, domain?: string) => string;
 }
-
 
 export type MarkdownContextServices =
 {
-    contextService: IContextService;
-    contextData: ContextProviderData;
+    contextService: IContextServices;
+    contextData: IContextData;
 }
 
 
 export type MarkdownDocumentAttributes =
 {
     markdown: string;
-    editHeight: number | null;
+    editHeight: number | undefined;
     viewMode: MarkdownViewMode;
     html: string;
 };

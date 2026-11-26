@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo } from "react";
-import { MarkdownDocumentAttributes, MarkdownViewMode } from "./context-service";
+import { IContextData, IContextServices, MarkdownDocumentAttributes, MarkdownViewMode } from "./context-service";
 
 
 
@@ -9,7 +9,7 @@ import { MarkdownDocumentAttributes, MarkdownViewMode } from "./context-service"
 export type MarkdownEditorAttributeContextType =
 {
     markdown: string;
-    editHeight: number | null;
+    editHeight: number | undefined;
     viewMode: MarkdownViewMode;
     updateAttributes: (attrs: Partial<MarkdownDocumentAttributes>) => void;
     onMarkdownChanged: (v: string) => void;
@@ -28,14 +28,13 @@ export const useMarkdownEditorAttributeContext = () => useContext(MarkdownEditor
 export type MarkdownEditorAttributeContextProviderProps =
 {
     children: React.ReactNode;
-    attributes: MarkdownDocumentAttributes;
-    standardizeReturnKey: (markdown: string) => string;
-    parseSaveMarkdown: (markdown: string) => string;
-    updateAttributes: (attrs: Partial<MarkdownDocumentAttributes>) => void;
+    contextServices: IContextServices,
+    contextData: IContextData
 }
-export const MarkdownEditorAttributeContextProvider = ({ children, attributes, standardizeReturnKey, parseSaveMarkdown, updateAttributes }: MarkdownEditorAttributeContextProviderProps) =>
+export const MarkdownEditorAttributeContextProvider = ({ children, contextServices, contextData }: MarkdownEditorAttributeContextProviderProps) =>
 {
-	const { viewMode, editHeight, markdown } = attributes;
+    const { standardizeReturnKey, updateAttributes, parseSaveMarkdown } = contextServices;
+	const { viewMode, editHeight, markdown } = contextData.attributes;
 
 	const markdownContextValue = useMemo<MarkdownEditorAttributeContextType>(() => {
 
@@ -55,7 +54,7 @@ export const MarkdownEditorAttributeContextProvider = ({ children, attributes, s
 
     return (
         <MarkdownEditorAttributeContext.Provider value={markdownContextValue}>
-            {children}
+            { children }
         </MarkdownEditorAttributeContext.Provider>
     );
 

@@ -1,25 +1,26 @@
 import { ToolbarButton, ToolbarDropdownMenu, ToolbarGroup } from "@wordpress/components";
 import { ICommandItem } from "@kurage/markdown-core";
-import { useCallback, useEffect, useMemo } from "@wordpress/element";
-import { useMarkdownTokenContext } from "../markdown-react-editor/context/markdown-token-context";
+import { useCallback, useMemo } from "@wordpress/element";
+import { CommandToolbarProps } from "@kurage/markdown-react-editor";
 
 //import { DefaultCommandItems, lightIconsMap } from "@kurage/markdown-core-extensions";
 
 const toIcon = (item: ICommandItem) =>
 {
 	const icon = item.icon;
-	return (size: any) => <img width={16} height={size} src={icon} />
+	// return (size: any) => <img width={16} height={size} src={icon} />
+	return (size: any) =>
+	{
+		const s = size?.size ?? size;
+		return <img width={16} height={s} src={icon} />
+	}
 }
 
 
-export type CommandToolbarProps =
-{
-	groupRoot: ICommandItem;
-}
-export const CommandToolbarGroup = ({ groupRoot }: CommandToolbarProps) =>
+export const CommandToolbarGroup = ({ root }: CommandToolbarProps) =>
 {
 
-	const groupChildren = groupRoot.children ?? [];
+	const groupChildren = root.children ?? [];
 	const buttons = groupChildren.map(item => {
 		if(item.children?.length)
 		{
@@ -69,4 +70,3 @@ export const CommandControl = ({ item }: { item: ICommandItem }) =>
 			/>
 	)
 }
-

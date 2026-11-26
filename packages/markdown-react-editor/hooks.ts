@@ -13,6 +13,12 @@ export type ExtensionContexts =
     editorStateContext: MarkdownEditorStateContextType;
 }
 
+
+export type ExtensionSettingsProps =
+{
+    extensionContexts: ExtensionContexts;
+}
+
 export const useExtensionContexts = () =>
 {
     const coreContext = useMarkdownCoreContext();

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://wordpress.net",
+  "steps": [
+    {
+      "step": "activatePlugin",
+      "pluginPath": "markdown-block-editor/markdown-block-editor.php"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "markdown-block-editor-extensions/markdown-block-editor-extensions.php"
+    }
+  ]
+}

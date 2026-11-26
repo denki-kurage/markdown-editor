@@ -1,4 +1,4 @@
-import { IMarkdownBlockEditor } from "../markdown-react-editor/type";
+import { IMarkdownBlockEditor } from "@kurage/markdown-react-editor";
 
 export const getVersion = (state: IMarkdownBlockEditor) =>
 {

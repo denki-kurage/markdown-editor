@@ -12,7 +12,6 @@ import * as eaw from "eastasianwidth";
 import type { editor as EditorType, IDisposable as IMonacoDisposable } from 'monaco-editor';
 
 // @ts-ignore
-import { Range } from 'monaco-editor';
 import { __ } from "./locale";
 
 
@@ -88,7 +87,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
         private readonly snippets: ISnippet[] = []
     )
     {
-        this.decorator = new MonacoDecorator(editor);
+        this.decorator = new MonacoDecorator(editor, monaco);
         this.configurationHelper = new ConfigurationHelper(configurationStorage);
         this.monacoEventsDisposables.push(...this.initInternalRegister());
     }
@@ -315,9 +314,26 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
             disposables.push(this.monaco.languages.registerCompletionItemProvider(
                 'markdown',
                 {
+                    /**
+                     * TODO: バグ。監視が常にされているわけではなさそう。
+                     */
                     provideCompletionItems: (model: any, pos: any, context: any, token: any) =>
                     {
-                        const items = this.snippets.map(s => {
+                        const text = model.getValueInRange({
+                            startLineNumber: pos.lineNumber,
+                            startColumn: Math.max(pos.column - 3, 1),
+                            endLineNumber: pos.lineNumber,
+                            endColumn: pos.column,
+                        });
+
+                        // 直前3文字を取得して候補を出すか判定する
+                        if (text.length !== 3)
+                        {
+                            return { suggestions: [] }; // 条件外なら候補を出さない
+                        }
+
+                        // 
+                        const items = this.snippets.filter(s => s.prefix.includes(text) || 'snippet: '.includes(text)).map(s => {
                             return <languages.CompletionItem>{
                                 label: `snippet: ${s.prefix}`,
                                 kind: this.monaco.languages.CompletionItemKind.Snippet,
@@ -580,14 +596,16 @@ export class MonacoDecorator implements IMonacoDisposable
 {
     private decorations: EditorType.IEditorDecorationsCollection | undefined;
 
-    public constructor(private readonly editor: EditorType.IStandaloneCodeEditor)
+    public constructor(
+        private readonly editor: EditorType.IStandaloneCodeEditor,
+        private readonly monaco: Monaco)
     {
 
     }
 
     private toRange(sPos: IDocumentPosition, ePos: IDocumentPosition)
     {
-        return new Range(sPos.docIndex + 1, sPos.charIndex + 1, ePos.docIndex + 1, ePos.charIndex + 1)
+        return new this.monaco.Range(sPos.docIndex + 1, sPos.charIndex + 1, ePos.docIndex + 1, ePos.charIndex + 1)
     }
 
     public decorate(selections: IEditorDecorateSelection[])

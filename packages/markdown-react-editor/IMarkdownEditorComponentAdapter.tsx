@@ -1,24 +1,49 @@
 import { ICommandItem, IToken } from "@kurage/markdown-core";
 import { ExtensionContexts } from "./hooks";
+import { IFormTemplates } from "./components/FormTemplates";
+
+export enum MarkdownCommandType
+{
+    Toolbar = "toolbar",
+    Sidebar = "sidebar"
+}
 
 export interface IMarkdownEditorComponentAdapter
 {
+    getFormTemplates(contexts: ExtensionContexts): IFormTemplates;
+    getExtensionComponents(contexts: ExtensionContexts): TokenEditorComponentItem[];
     getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[];
-    getToolbarCommandItems(contexts: ExtensionContexts): ICommandItem[];
-    getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[];
+    getCommandItems(contexts: ExtensionContexts, type: MarkdownCommandType): ICommandItem[];
 }
 
 export abstract class MarkdownEditorComponentAdapter implements IMarkdownEditorComponentAdapter
 {
-    public abstract getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[];
-    public abstract getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[];
+    public abstract getFormTemplates(contexts: ExtensionContexts): IFormTemplates;
+    
+    public getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
+    {
+        return [];
+    }
+    public getExtensionComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
+    {
+        return [];
+    }
 
-    public getToolbarCommandItems(contexts: ExtensionContexts): ICommandItem[]
+    public getCommandItems(contexts: ExtensionContexts, type: MarkdownCommandType): ICommandItem[]
+    {
+        return type === MarkdownCommandType.Sidebar ? this.getSidebarCommandItems(contexts) : this.getToolbarCommandItems(contexts);
+    }
+
+    protected getToolbarCommandItems(contexts: ExtensionContexts): ICommandItem[]
     {
         const core = contexts.coreContext?.coreSession?.markdownCore;
         return core?.getCommandsMap()?.children ?? [];
     }
     
+    protected getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[]
+    {
+        return [];
+    }
 }
 
 
