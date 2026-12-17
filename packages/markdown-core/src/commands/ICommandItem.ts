@@ -9,3 +9,7 @@ export interface ICommandItem
     children?: ICommandItem[];
 }
 
+export interface IRootCommandItem extends ICommandItem
+{
+
+}

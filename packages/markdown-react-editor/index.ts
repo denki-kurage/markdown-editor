@@ -22,3 +22,4 @@ export * from "./parser";
 export * from "./sanitizer";
 export * from "./type";
 export * from "./components/components";
+export * from "./components/editor-components";

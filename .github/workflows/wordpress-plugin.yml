@@ -1,0 +1,92 @@
+name: WordPress plugin checks and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: inspect SVN changes without publishing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-plugin-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 12.16.1
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install public plugin dependencies
+        # pnpm-workspace.yaml has pending script approvals; pnpm reports ignored scripts.
+        run: >-
+          pnpm install --frozen-lockfile
+          --filter '@kurage/markdown-block-editor...'
+          --filter '@kurage/markdown-monorepo'
+          --config.strict-dep-builds=false
+
+      - name: Build the plugin
+        run: pnpm run build:editor
+
+      - name: Prepare and validate release files
+        run: node .github/scripts/prepare-plugin-release.cjs release-artifact/markdown-block-editor
+
+      - name: Check README and plugin with Plugin Check
+        uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: release-artifact/markdown-block-editor
+
+      - name: Save the checked release files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: markdown-block-editor-release
+          path: release-artifact/markdown-block-editor/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: check
+    runs-on: ubuntu-latest
+    environment: wordpress-org
+    concurrency:
+      group: wordpress-plugin-svn-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Check out the selected tag
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Download the checked release files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: markdown-block-editor-release
+          path: release-artifact/markdown-block-editor
+
+      - name: Deploy to WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        with:
+          dry-run: ${{ inputs.dry_run }}
+        env:
+          SLUG: markdown-block-editor
+          BUILD_DIR: release-artifact/markdown-block-editor
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

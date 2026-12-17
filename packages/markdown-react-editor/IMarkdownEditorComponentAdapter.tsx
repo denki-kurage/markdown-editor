@@ -1,6 +1,9 @@
-import { ICommandItem, IToken } from "@kurage/markdown-core";
+import { ICommandItem, IRootCommandItem, IToken, MarkdownCore } from "@kurage/markdown-core";
 import { ExtensionContexts } from "./hooks";
 import { IFormTemplates } from "./components/FormTemplates";
+import { MarkdownEditorComponent, MarkdownViewerComponent } from "./components/EditorType";
+import { MarkdownViewer } from "./components/MarkdownViewer";
+import { MonacoEditor } from "./components/MonacoEditor";
 
 export enum MarkdownCommandType
 {
@@ -13,11 +16,23 @@ export interface IMarkdownEditorComponentAdapter
     getFormTemplates(contexts: ExtensionContexts): IFormTemplates;
     getExtensionComponents(contexts: ExtensionContexts): TokenEditorComponentItem[];
     getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[];
-    getCommandItems(contexts: ExtensionContexts, type: MarkdownCommandType): ICommandItem[];
+    getToolbarRootCommandItem(contexts: ExtensionContexts): IRootCommandItem;
+    getViewerComponent(defaultComponent?: MarkdownViewerComponent): MarkdownViewerComponent;
+    getEditorComponent(defaultComponent?: MarkdownEditorComponent): MarkdownEditorComponent;
 }
 
 export abstract class MarkdownEditorComponentAdapter implements IMarkdownEditorComponentAdapter
 {
+    public getViewerComponent(defaultComponent: MarkdownViewerComponent = MarkdownViewer): MarkdownViewerComponent
+    {
+        return defaultComponent;
+    }
+
+    public getEditorComponent(defaultComponent: MarkdownEditorComponent = MonacoEditor): MarkdownEditorComponent
+    {
+        return defaultComponent;
+    }
+
     public abstract getFormTemplates(contexts: ExtensionContexts): IFormTemplates;
     
     public getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
@@ -29,21 +44,12 @@ export abstract class MarkdownEditorComponentAdapter implements IMarkdownEditorC
         return [];
     }
 
-    public getCommandItems(contexts: ExtensionContexts, type: MarkdownCommandType): ICommandItem[]
-    {
-        return type === MarkdownCommandType.Sidebar ? this.getSidebarCommandItems(contexts) : this.getToolbarCommandItems(contexts);
-    }
-
-    protected getToolbarCommandItems(contexts: ExtensionContexts): ICommandItem[]
+    public getToolbarRootCommandItem(contexts: ExtensionContexts): IRootCommandItem
     {
         const core = contexts.coreContext?.coreSession?.markdownCore;
-        return core?.getCommandsMap()?.children ?? [];
+        return core?.getCommandsMap() ?? (() => { throw new Error("Failed to get commands map."); })();
     }
-    
-    protected getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[]
-    {
-        return [];
-    }
+
 }
 
 
@@ -77,17 +83,10 @@ export type TokenCommandsInfo =
 
 
 
-export const filterActiveCommands = (commands: ICommandItem[]) =>
-{
-    return commands.filter(ci => !ci.command || ci.command.canExecute());
-}
-
-
 export const filterTokenEditorComponents = (type: string, componentInfos: TokenEditorComponentItem[]) =>
 {
     return componentInfos.filter(ei => ei.type === type);
 }
-
 
 
 

@@ -3,6 +3,8 @@ import { IAppContext, SelectCommand } from "@kurage/markdown-core";
 import { MarkdownCoreContextType, useMarkdownCoreContext } from "./context/markdown-core-context";
 import { MarkdownEditorStateContextType, useMarkdownEditorStateContext } from "./context/markdown-editor-state-context";
 import { MarkdownEditorAttributeContextType, useMarkdownEditorAttributeContext } from "./context/markdown-editor-attribute-context";
+import { useLocalize } from "./context/localize-context";
+import type { Translate } from "./context/localize-context";
 import { useMemo } from "react";
 
 export type ExtensionContexts =
@@ -11,6 +13,7 @@ export type ExtensionContexts =
     tokenContext: MarkdownTokenContextType,
     editorAttributeContext: MarkdownEditorAttributeContextType,
     editorStateContext: MarkdownEditorStateContextType;
+    localize: Translate;
 }
 
 
@@ -25,10 +28,11 @@ export const useExtensionContexts = () =>
     const tokenContext = useMarkdownTokenContext();
     const editorAttributeContext = useMarkdownEditorAttributeContext();
     const editorStateContext = useMarkdownEditorStateContext();
+    const localize = useLocalize();
 
     return useMemo(() => {
-        return { tokenContext, editorAttributeContext, editorStateContext, coreContext };
-    }, [tokenContext, editorAttributeContext, editorStateContext, coreContext]);
+        return { tokenContext, editorAttributeContext, editorStateContext, coreContext, localize };
+    }, [tokenContext, editorAttributeContext, editorStateContext, coreContext, localize]);
 }
 
 export const useInternalCommandItems = (appContext: IAppContext) =>

@@ -1,0 +1,556 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: markdown-block-editor\n"
+"POT-Creation-Date: 2026-12-15T00:19:25+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:145 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:105
+msgid "Create a new table."
+msgstr "Create a new table."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:185 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:138
+msgid "Insert code block for %s."
+msgstr "Insert code block for %s."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:189 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:142
+msgid "Your code here..."
+msgstr "Your code here..."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:215 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:160
+msgid "add image"
+msgstr "add image"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:215 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:160
+msgid "add link"
+msgstr "add link"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:246 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:180
+msgid "RECENT CODE"
+msgstr "RECENT CODE"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:273 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:202
+msgid "current level"
+msgstr "current level"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:273 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:202
+msgid "lower level"
+msgstr "lower level"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:280 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:209
+msgid "Insert Heading level %s (current level)."
+msgstr "Insert Heading level %s (current level)."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:282 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:211
+msgid "Insert Heading level %s (lower level)."
+msgstr "Insert Heading level %s (lower level)."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:283 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:212
+msgid "Insert Heading level %s."
+msgstr "Insert Heading level %s."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:348 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:257
+msgid "snippet: %s"
+msgstr "snippet: %s"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:92 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:83 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:33
+msgid "Updating settings..."
+msgstr "Updating settings..."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:93 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:84 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:33
+msgid "Settings"
+msgstr "Settings"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:97 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:84 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:37
+msgid "Font Family"
+msgstr "Font Family"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:114 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87
+msgid "Custom Font Family"
+msgstr "Custom Font Family"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:119 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:45
+msgid "Apply"
+msgstr "Apply"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:124 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:52
+msgid "Font Size"
+msgstr "Font Size"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:152 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:93
+msgid "Other Settings"
+msgstr "Other Settings"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:157 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:93 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:82
+msgid "Preview Interval"
+msgstr "Preview Interval"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:170 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:90
+msgid "Front Theme"
+msgstr "Front Theme"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:182 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:97
+msgid "Admin Theme"
+msgstr "Admin Theme"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:194 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:104
+msgid "Monaco Editor Theme"
+msgstr "Monaco Editor Theme"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:206 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:111
+msgid "Prism Theme"
+msgstr "Prism Theme"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:223 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:118
+msgid "Use Snippets"
+msgstr "Use Snippets"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:227 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:124
+msgid ""
+"This will update the options used globally, but you will need to reload the "
+"page for the changes to take effect."
+msgstr ""
+"This will update the options used globally, but you will need to reload the "
+"page for the changes to take effect."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:249 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:115 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:100 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:90 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:137 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:43
+msgid "Code"
+msgstr "Code"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:250 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:101 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:138
+msgid "View"
+msgstr "View"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:251 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:102 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:139
+msgid "Both"
+msgstr "Both"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:257 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Undo"
+msgstr "Undo"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:260 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Redo"
+msgstr "Redo"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:270 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Find"
+msgstr "Find"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:277 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Replace"
+msgstr "Replace"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:287 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:105 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:154
+msgid "Restore the editor to normal size."
+msgstr "Restore the editor to normal size."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:288 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:106 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:154
+msgid "Maximize the editor."
+msgstr "Maximize the editor."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:292 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:106
+msgid "Editor view mode"
+msgstr "Editor view mode"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:340 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:118
+msgid "Close"
+msgstr "Close"
+
+#: markdown-editor/packages/markdown-react-editor/components/FormTemplates.tsx:190 markdown-editor/packages/markdown-react-editor/dist/components/FormTemplates.js:63
+msgid "Open Other Settings"
+msgstr "Open Other Settings"
+
+#: markdown-editor/packages/markdown-react-editor/components/Loading.tsx:43 markdown-editor/packages/markdown-react-editor/dist/components/Loading.js:18
+msgid "Loading"
+msgstr "Loading"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:14 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:113 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:10 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:88 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:365
+msgid "Text"
+msgstr "Text"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:15 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:10
+msgid "Update text"
+msgstr "Update text"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:23 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:17
+msgid "This heading syntax cannot be edited."
+msgstr "This heading syntax cannot be edited."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:29 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:22
+msgid "Heading level"
+msgstr "Heading level"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:43 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:33
+msgid "Only fenced code blocks can be edited."
+msgstr "Only fenced code blocks can be edited."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:48 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:38 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:123
+msgid "Language"
+msgstr "Language"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:54 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:42 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:126
+msgid "Auto"
+msgstr "Auto"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:73 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:58
+msgid "Could not format the table."
+msgstr "Could not format the table."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:78 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:63
+msgid "Format table"
+msgstr "Format table"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:87 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:72
+msgid "This link or image syntax cannot be edited."
+msgstr "This link or image syntax cannot be edited."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:94 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77
+msgid "Alternative text"
+msgstr "Alternative text"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:94 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77
+msgid "Link text"
+msgstr "Link text"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:97 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:190
+msgid "URL"
+msgstr "URL"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:98 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:195
+msgid "Title"
+msgstr "Title"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:103 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:80
+msgid "The input contains unsupported characters or the URL is empty."
+msgstr "The input contains unsupported characters or the URL is empty."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:108 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:85 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:200
+msgid "Update"
+msgstr "Update"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:114 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:89 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:394 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:42
+msgid "Heading"
+msgstr "Heading"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:116 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:117 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:118 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:91 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:92 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:93 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:434 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:44
+msgid "Table"
+msgstr "Table"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:119 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:94 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:112 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:47
+msgid "Link"
+msgstr "Link"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:120 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:111 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:48
+msgid "Image"
+msgstr "Image"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:28
+msgid "Add Image"
+msgstr "Add Image"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:34
+msgid "Add Blog Card"
+msgstr "Add Blog Card"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:40
+msgid "Add Link"
+msgstr "Add Link"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:108 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:180
+msgid "Type"
+msgstr "Type"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:117
+msgid "alt"
+msgstr "alt"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:118
+msgid "title"
+msgstr "title"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:119
+msgid "url"
+msgstr "url"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:124
+msgid "Add"
+msgstr "Add"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:152
+msgid "Insert Horizontal Rule"
+msgstr "Insert Horizontal Rule"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:183
+msgid "Bulleted List"
+msgstr "Bulleted List"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:184
+msgid "Numbered List"
+msgstr "Numbered List"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:190
+msgid "Length"
+msgstr "Length"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:194
+msgid "1 item"
+msgstr "1 item"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:195
+msgid "2 items"
+msgstr "2 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:196
+msgid "3 items"
+msgstr "3 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:197
+msgid "4 items"
+msgstr "4 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:198
+msgid "5 items"
+msgstr "5 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:199
+msgid "6 items"
+msgstr "6 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:200
+msgid "7 items"
+msgstr "7 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:201
+msgid "8 items"
+msgstr "8 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:202
+msgid "9 items"
+msgstr "9 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:203
+msgid "10 items"
+msgstr "10 items"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:211
+msgid "Insert List"
+msgstr "Insert List"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:241
+msgid "Headers (comma separated)"
+msgstr "Headers (comma separated)"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:247
+msgid "Rows"
+msgstr "Rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:251
+msgid "1 row"
+msgstr "1 row"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:252
+msgid "2 rows"
+msgstr "2 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:253
+msgid "3 rows"
+msgstr "3 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:254
+msgid "4 rows"
+msgstr "4 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:255
+msgid "5 rows"
+msgstr "5 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:256
+msgid "6 rows"
+msgstr "6 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:257
+msgid "7 rows"
+msgstr "7 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:258
+msgid "8 rows"
+msgstr "8 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:259
+msgid "9 rows"
+msgstr "9 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:260
+msgid "10 rows"
+msgstr "10 rows"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:268
+msgid "Insert Table"
+msgstr "Insert Table"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:294
+msgid "Blockquote Text"
+msgstr "Blockquote Text"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:304
+msgid "Insert Blockquote"
+msgstr "Insert Blockquote"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:317
+msgid "Bold"
+msgstr "Bold"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:318
+msgid "Italic"
+msgstr "Italic"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:319
+msgid "Strikethrough"
+msgstr "Strikethrough"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:336
+msgid "Text to Decorate"
+msgstr "Text to Decorate"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:344
+msgid "Insert"
+msgstr "Insert"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:345
+msgid "Syntax"
+msgstr "Syntax"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:346
+msgid "Preview"
+msgstr "Preview"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:395
+msgid "Create a heading"
+msgstr "Create a heading"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:413
+msgid "Link or Image"
+msgstr "Link or Image"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:414
+msgid "Insert a link or image"
+msgstr "Insert a link or image"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:420
+msgid "Horizontal Rule"
+msgstr "Horizontal Rule"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:421
+msgid "Add a horizontal rule"
+msgstr "Add a horizontal rule"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:427
+msgid "List"
+msgstr "List"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:428
+msgid "Create a list"
+msgstr "Create a list"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:435
+msgid "Create a table"
+msgstr "Create a table"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:441
+msgid "Blockquote"
+msgstr "Blockquote"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:442
+msgid "Add a blockquote"
+msgstr "Add a blockquote"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:448
+msgid "Decorate"
+msgstr "Decorate"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:449
+msgid "Decorate text with bold or italic"
+msgstr "Decorate text with bold or italic"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:144
+msgid "undo"
+msgstr "undo"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:145
+msgid "redo"
+msgstr "redo"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:149
+msgid "find"
+msgstr "find"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:150
+msgid "replace"
+msgstr "replace"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:41
+msgid "Text Editor"
+msgstr "Text Editor"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:45
+msgid "Table Row"
+msgstr "Table Row"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:46
+msgid "Table Cell"
+msgstr "Table Cell"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:43
+msgid "title or url is empty"
+msgstr "title or url is empty"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:53
+msgid "blog card load error"
+msgstr "blog card load error"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:68
+msgid "Add blog card"
+msgstr "Add blog card"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/ImageUploadEditor.tsx:85
+msgid "Add as WordPress"
+msgstr "Add as WordPress"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/ImageUploadEditor.tsx:88
+msgid "Add as Markdown"
+msgstr "Add as Markdown"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/LinkEditor.tsx:29
+msgid "Accept"
+msgstr "Accept"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:26
+msgid "Text Update"
+msgstr "Text Update"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:71
+msgid "format table"
+msgstr "format table"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:95
+msgid "Heading Level"
+msgstr "Heading Level"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:185
+msgid "Link Text"
+msgstr "Link Text"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:42
+msgid "Context Services loading"
+msgstr "Context Services loading"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:106
+msgid "Control Panel"
+msgstr "Control Panel"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:109
+msgid "Settings Panel"
+msgstr "Settings Panel"

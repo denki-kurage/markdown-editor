@@ -2,12 +2,12 @@ import { Button, SelectControl, TextareaControl, TextControl } from "@wordpress/
 import { sortedCodeLanguages } from "@kurage/markdown-react-editor"
 import { useMemo, useState } from "@wordpress/element"
 import { IToken, MarkdownParser } from "@kurage/markdown-core"
-import { __ } from "@wordpress/i18n"
-import { TokenEditorProps } from "@kurage/markdown-react-editor"
+import { TokenEditorProps, useTranslator } from "@kurage/markdown-react-editor"
 
 
 export const TextTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 {
+    const __ = useTranslator();
     const { tokenContext } = contexts;
     const { start, end } = token.getPosition();
     const [value, setValue] = useState(tokenContext.getSingleText() ?? '');
@@ -43,6 +43,7 @@ const getTable = (token?: IToken) =>
 }
 export const TableTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 {
+    const __ = useTranslator();
     const { tokenContext, coreContext } = contexts;
     const { onEdits } = tokenContext;
     const editorContext = coreContext.coreSession?.editorContext;
@@ -76,6 +77,7 @@ export const TableTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 const headingItems = [...Array(6).keys()].map(v => v + 1).map(v => ({ value: '#'.repeat(v), label: `${'#'.repeat(v)} ${v}` }))
 export const HeadingTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 {
+    const __ = useTranslator();
     const { tokenContext, coreContext: appContext } = contexts;
     const { onEdits } = tokenContext;
     const text = tokenContext.getSingleText() || '';
@@ -101,6 +103,7 @@ export const HeadingTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 
 export const CodeTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 {
+    const __ = useTranslator();
     const { tokenContext, coreContext } = contexts;
     const { markdownCore } = coreContext?.coreSession ?? {};
     const { onEdits } = tokenContext;
@@ -117,10 +120,10 @@ export const CodeTokenEditor = ({ token, contexts }: TokenEditorProps) =>
     return (
         <div>
             <SelectControl
-                label="Language"
+                label={__('Language', 'markdown-block-editor')}
                 value={lang}
                 options={[
-                    { label: 'Auto', value: '' },
+                    { label: __('Auto', 'markdown-block-editor'), value: '' },
                     ...languages.map(l => ({ label: `${l.name} (${l.label})`, value: l.name }))
                 ]}
                 onChange={(value) => {
@@ -141,6 +144,7 @@ export const CodeTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 
 export const ResourceTokenEditor = ({ token, contexts }: TokenEditorProps) =>
 {
+    const __ = useTranslator();
     const { tokenContext } = contexts;
     const { onEdits } = tokenContext;
     const text = tokenContext.getSingleText() || '';
@@ -193,7 +197,7 @@ export const ResourceTokenEditor = ({ token, contexts }: TokenEditorProps) =>
                 onChange={changedTitle}
                 />
             
-            <Button variant="primary" onClick={() => update()}>Update</Button>
+            <Button variant="primary" onClick={() => update()}>{__('Update', 'markdown-block-editor')}</Button>
         </div>
     )
 }

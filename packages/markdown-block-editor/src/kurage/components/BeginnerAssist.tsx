@@ -7,8 +7,7 @@ import { useThemes } from "@kurage/markdown-react-editor";
 import { createContext, useContext } from '@wordpress/element';
 import { Button, RadioControl, SelectControl, TextareaControl, TextControl } from "@wordpress/components";
 import { MarkdownEscapeHelper } from "@kurage/markdown-core/src/commands/MarkdownEscapeHelper";
-import { __ } from "@wordpress/i18n";
-import { useMarkdownEditorContext } from "@kurage/markdown-react-editor";
+import { useMarkdownEditorContext, useTranslator } from "@kurage/markdown-react-editor";
 
 
 
@@ -72,6 +71,7 @@ const HeadingAssist = (props: any) =>
 
 const ImageAssist = (props: any) =>
 {
+    const __ = useTranslator();
     const [isImage, setIsImage] = useState(true);
     const [alt, setAlt] = useState('');
     const [title, setTitle] = useState('');
@@ -105,23 +105,23 @@ const ImageAssist = (props: any) =>
             <p style={{ fontFamily: 'monospace'}}>{ text }</p>
             <div style={ {padding: 10} }>
                 <RadioControl
-                    label="Type"
+                    label={__('Type', 'markdown-block-editor')}
                     selected={isImage ? 'image' : 'link'}
                     options={[
-                        { label: 'Image', value: 'image' },
-                        { label: 'Link', value: 'link' },
+                        { label: __('Image', 'markdown-block-editor'), value: 'image' },
+                        { label: __('Link', 'markdown-block-editor'), value: 'link' },
                     ]}
                     onChange={(value) => setIsImage(value === 'image')}
                 />
             </div>
-            <TextControl label="alt" value={alt} onChange={setAlt} />
-            <TextControl label="title" value={title} onChange={setTitle} />
-            <TextControl label="url" value={url} onChange={setUrl} />
+            <TextControl label={__('alt', 'markdown-block-editor')} value={alt} onChange={setAlt} />
+            <TextControl label={__('title', 'markdown-block-editor')} value={title} onChange={setTitle} />
+            <TextControl label={__('url', 'markdown-block-editor')} value={url} onChange={setUrl} />
 
             <Button
                 onClick={onClick}
                 className="markdown-block-editor-button-vertical"
-                variant="primary">追加</Button>
+                variant="primary">{__('Add', 'markdown-block-editor')}</Button>
         </div>
     )
 }
@@ -129,6 +129,7 @@ const ImageAssist = (props: any) =>
 
 const HorizontalRuleAssist = (props: any) =>
 {
+    const __ = useTranslator();
     const { executed } = useAssistContext();
     const appContext = useMarkdownEditorContext();
 
@@ -148,13 +149,14 @@ const HorizontalRuleAssist = (props: any) =>
                 variant="primary"
                 className="markdown-block-editor-button-vertical"
                 onClick={onClick}
-                >Insert Horizontal Rule</Button>
+                >{__('Insert Horizontal Rule', 'markdown-block-editor')}</Button>
         </div>
     )
 }
 
 const ListAssist = (props: any) =>
 {
+    const __ = useTranslator();
     const [isNumbered, setIsNumbered] = useState(false);
     const [length, setLength] = useState<any>('3');
     const appContext = useMarkdownEditorContext();
@@ -175,30 +177,30 @@ const ListAssist = (props: any) =>
         <div>
             <div>
                 <RadioControl
-                    label="Type"
+                    label={__('Type', 'markdown-block-editor')}
                     selected={isNumbered ? 'numbered' : 'bulleted'}
                     options={[
-                        { label: 'Bulleted List', value: 'bulleted' },
-                        { label: 'Numbered List', value: 'numbered' },
+                        { label: __('Bulleted List', 'markdown-block-editor'), value: 'bulleted' },
+                        { label: __('Numbered List', 'markdown-block-editor'), value: 'numbered' },
                     ]}
                     onChange={(value) => setIsNumbered(value === 'numbered')}
                 />
             </div>
             <SelectControl
-                label="Length"
+                label={__('Length', 'markdown-block-editor')}
                 multiple={false}
                 value={length}
                 options={[
-                    { label: '1 item', value: '1' },
-                    { label: '2 items', value: '2' },
-                    { label: '3 items', value: '3' },
-                    { label: '4 items', value: '4' },
-                    { label: '5 items', value: '5' },
-                    { label: '6 items', value: '6' },
-                    { label: '7 items', value: '7' },
-                    { label: '8 items', value: '8' },
-                    { label: '9 items', value: '9' },
-                    { label: '10 items', value: '10' },
+                    { label: __('1 item', 'markdown-block-editor'), value: '1' },
+                    { label: __('2 items', 'markdown-block-editor'), value: '2' },
+                    { label: __('3 items', 'markdown-block-editor'), value: '3' },
+                    { label: __('4 items', 'markdown-block-editor'), value: '4' },
+                    { label: __('5 items', 'markdown-block-editor'), value: '5' },
+                    { label: __('6 items', 'markdown-block-editor'), value: '6' },
+                    { label: __('7 items', 'markdown-block-editor'), value: '7' },
+                    { label: __('8 items', 'markdown-block-editor'), value: '8' },
+                    { label: __('9 items', 'markdown-block-editor'), value: '9' },
+                    { label: __('10 items', 'markdown-block-editor'), value: '10' },
                 ]}
                 onChange={setLength}
             />
@@ -206,13 +208,14 @@ const ListAssist = (props: any) =>
                 variant="primary"
                 className="markdown-block-editor-button-vertical"
                 onClick={onClick}
-                >Insert List</Button>
+                >{__('Insert List', 'markdown-block-editor')}</Button>
         </div>
     )
 }
 
 const TableAssist = (props: any) =>
 {
+    const __ = useTranslator();
     const [headers, setHeaders] = useState('');
     const [rows, setRows] = useState<any>('3');
     const appContext = useMarkdownEditorContext();
@@ -235,26 +238,26 @@ const TableAssist = (props: any) =>
     return (
         <div>
             <TextControl
-                label="Headers (comma separated)"
+                label={__('Headers (comma separated)', 'markdown-block-editor')}
                 value={headers}
                 onChange={setHeaders}
             />
 
             <SelectControl
-                label="Rows"
+                label={__('Rows', 'markdown-block-editor')}
                 multiple={false}
                 value={rows}
                 options={[
-                    { label: '1 row', value: '1' },
-                    { label: '2 rows', value: '2' },
-                    { label: '3 rows', value: '3' },
-                    { label: '4 rows', value: '4' },
-                    { label: '5 rows', value: '5' },
-                    { label: '6 rows', value: '6' },
-                    { label: '7 rows', value: '7' },
-                    { label: '8 rows', value: '8' },
-                    { label: '9 rows', value: '9' },
-                    { label: '10 rows', value: '10' },
+                    { label: __('1 row', 'markdown-block-editor'), value: '1' },
+                    { label: __('2 rows', 'markdown-block-editor'), value: '2' },
+                    { label: __('3 rows', 'markdown-block-editor'), value: '3' },
+                    { label: __('4 rows', 'markdown-block-editor'), value: '4' },
+                    { label: __('5 rows', 'markdown-block-editor'), value: '5' },
+                    { label: __('6 rows', 'markdown-block-editor'), value: '6' },
+                    { label: __('7 rows', 'markdown-block-editor'), value: '7' },
+                    { label: __('8 rows', 'markdown-block-editor'), value: '8' },
+                    { label: __('9 rows', 'markdown-block-editor'), value: '9' },
+                    { label: __('10 rows', 'markdown-block-editor'), value: '10' },
                 ]}
                 onChange={setRows}
             />
@@ -262,13 +265,14 @@ const TableAssist = (props: any) =>
                 variant="primary"
                 className="markdown-block-editor-button-vertical"
                 onClick={onClick}
-                >Insert Table</Button>
+                >{__('Insert Table', 'markdown-block-editor')}</Button>
         </div>
     )
 }
 
 const BlockquotesAssist = (props: any) =>
 {
+    const __ = useTranslator();
     const [text, setText] = useState('');
     const appContext = useMarkdownEditorContext();
     const { executed } = useAssistContext();
@@ -287,7 +291,7 @@ const BlockquotesAssist = (props: any) =>
     return (
         <div>
             <TextareaControl
-                label="Blockquote Text"
+                label={__('Blockquote Text', 'markdown-block-editor')}
                 rows={6}
                 value={text}
                 onChange={setText}
@@ -297,21 +301,22 @@ const BlockquotesAssist = (props: any) =>
                 variant="primary"
                 className="markdown-block-editor-button-vertical"
                 onClick={onClick}
-                >Insert Blockquote</Button>
+                >{__('Insert Blockquote', 'markdown-block-editor')}</Button>
         </div>
     )
 }
 
 const DecorateAssist = (props: any) =>
 {
+    const __ = useTranslator();
     const [text, setText] = useState('');
     const appContext = useMarkdownEditorContext();
     const { executed } = useAssistContext();
 
     const items = [
-        { label: 'Bold', value: 'bold', syntax: '**' },
-        { label: 'Italic', value: 'italic', syntax: '*' },
-        { label: 'Strikethrough', value: 'strikethrough', syntax: '~~' },
+        { label: __('Bold', 'markdown-block-editor'), value: 'bold', syntax: '**' },
+        { label: __('Italic', 'markdown-block-editor'), value: 'italic', syntax: '*' },
+        { label: __('Strikethrough', 'markdown-block-editor'), value: 'strikethrough', syntax: '~~' },
     ]
 
     const onClick = (item: any) =>
@@ -328,7 +333,7 @@ const DecorateAssist = (props: any) =>
     return (
         <div>
             <TextControl
-                label="Text to Decorate"
+                label={__('Text to Decorate', 'markdown-block-editor')}
                 value={text}
                 onChange={setText}
             />
@@ -336,9 +341,9 @@ const DecorateAssist = (props: any) =>
             <table width="100%" style={{ marginTop: '10px', borderCollapse: 'collapse' }}>
                 <thead>
                     <tr>
-                        <td>Insert</td>
-                        <td>Syntax</td>
-                        <td>Preview</td>
+                        <td>{__('Insert', 'markdown-block-editor')}</td>
+                        <td>{__('Syntax', 'markdown-block-editor')}</td>
+                        <td>{__('Preview', 'markdown-block-editor')}</td>
                     </tr>
                 </thead>
                 <tbody>
@@ -357,7 +362,7 @@ const DecorateAssist = (props: any) =>
                                     fontWeight: item.value === 'bold' ? 'bold' : 'normal',
                                     fontStyle: item.value === 'italic' ? 'italic' : 'normal',
                                     textDecoration: item.value === 'strikethrough' ? 'line-through' : 'none'
-                                }}>{ text || 'Text' }</span>
+                                }}>{ text || __('Text', 'markdown-block-editor') }</span>
                             </td>
                         </tr>
                     )) }
@@ -383,11 +388,11 @@ interface TabItem
     component: (props: any) =>JSX.Element;
 }
 
-const tabItems: TabItem[] = [
+const createTabItems = (__: (text: string, domain?: string) => string): TabItem[] => [
     {
         name: 'heading',
-        title: 'Heading',
-        description: <span>Create a heading</span>,
+        title: __('Heading', 'markdown-block-editor'),
+        description: <span>{__('Create a heading', 'markdown-block-editor')}</span>,
         exampleCode: `
 # Xxx xxx
 
@@ -405,42 +410,42 @@ zzzz zzz
     },
     {
         name: 'link',
-        title: 'Link or Image',
+        title: __('Link or Image', 'markdown-block-editor'),
         description: <span>{ __('Insert a link or image', 'markdown-block-editor') }</span>,
         exampleCode: `![Alt text](https://example.com/image.jpg)`,
         component: () => <ImageAssist />
     },
     {
         name: 'hr',
-        title: 'Horizontal Rule',
+        title: __('Horizontal Rule', 'markdown-block-editor'),
         description: <span>{ __('Add a horizontal rule', 'markdown-block-editor') }</span>,
         exampleCode: `---`,
         component: () => <HorizontalRuleAssist />
     },
     {
         name: 'list',
-        title: 'List',
+        title: __('List', 'markdown-block-editor'),
         description: <span>{ __('Create a list', 'markdown-block-editor') }</span>,
         exampleCode: `- Item 1\n- Item 2\n- Item 3`,
         component: () => <ListAssist />
     },
     {
         name: 'table',
-        title: 'Table',
+        title: __('Table', 'markdown-block-editor'),
         description: <span>{ __('Create a table', 'markdown-block-editor') }</span>,
         exampleCode: `| Header 1 | Header 2 |\n|----------|----------|\n| Cell 1   | Cell 2   |`,
         component: () => <TableAssist />
     },
     {
         name: 'blockquotes',
-        title: '引用',
+        title: __('Blockquote', 'markdown-block-editor'),
         description: <span>{ __('Add a blockquote', 'markdown-block-editor') }</span>,
         exampleCode: `> This is a quote`,
         component: () => <BlockquotesAssist />
     },
     {
         name: 'decorate',
-        title: 'Decorate',
+        title: __('Decorate', 'markdown-block-editor'),
         description: <span>{ __('Decorate text with bold or italic', 'markdown-block-editor') }</span>,
         exampleCode: `**Bold Text**\n\n*Italic Text*`,
         component: () => <DecorateAssist />
@@ -472,11 +477,13 @@ const TabPanel = ({ onTabChange, activeTabName, tabItems }: { onTabChange: (tabN
 
 export const BeginnerAssist = ({ close }: { close: () => void }) =>
 {
+    const __ = useTranslator();
+    const tabItems = useMemo(() => createTabItems(__), [__]);
     const { onEdits, getSingleText } = useMarkdownTokenContext();
     const text = getSingleText() || '';
     const [tabName, setTabName] = useState<string>('heading');
 
-    const activeTab = useMemo(() => tabItems.find(t => t.name === tabName), [tabName]);
+    const activeTab = useMemo(() => tabItems.find(t => t.name === tabName), [tabItems, tabName]);
 
     const ctx: AssistContextProps =
     {

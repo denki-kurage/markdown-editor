@@ -1,0 +1,556 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: markdown-block-editor\n"
+"POT-Creation-Date: 2026-12-15T00:19:25+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:145 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:105
+msgid "Create a new table."
+msgstr "Yeni bir tablo oluştur."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:185 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:138
+msgid "Insert code block for %s."
+msgstr "%s için kod bloğu ekle."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:189 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:142
+msgid "Your code here..."
+msgstr "Kodunuzu buraya yazın..."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:215 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:160
+msgid "add image"
+msgstr "görsel ekle"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:215 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:160
+msgid "add link"
+msgstr "bağlantı ekle"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:246 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:180
+msgid "RECENT CODE"
+msgstr "SON KULLANILAN KOD"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:273 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:202
+msgid "current level"
+msgstr "geçerli düzey"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:273 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:202
+msgid "lower level"
+msgstr "daha düşük düzey"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:280 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:209
+msgid "Insert Heading level %s (current level)."
+msgstr "%s düzeyinde başlık ekle (geçerli düzey)."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:282 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:211
+msgid "Insert Heading level %s (lower level)."
+msgstr "%s düzeyinde başlık ekle (daha düşük düzey)."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:283 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:212
+msgid "Insert Heading level %s."
+msgstr "%s düzeyinde başlık ekle."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:348 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:257
+msgid "snippet: %s"
+msgstr "kod parçacığı: %s"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:92 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:83 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:33
+msgid "Updating settings..."
+msgstr "Ayarlar güncelleniyor..."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:93 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:84 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:33
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:97 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:84 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:37
+msgid "Font Family"
+msgstr "Yazı tipi ailesi"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:114 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87
+msgid "Custom Font Family"
+msgstr "Özel yazı tipi ailesi"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:119 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:45
+msgid "Apply"
+msgstr "Uygula"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:124 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:52
+msgid "Font Size"
+msgstr "Yazı tipi boyutu"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:152 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:93
+msgid "Other Settings"
+msgstr "Diğer ayarlar"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:157 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:93 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:82
+msgid "Preview Interval"
+msgstr "Önizleme aralığı"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:170 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:90
+msgid "Front Theme"
+msgstr "Ön yüz teması"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:182 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:97
+msgid "Admin Theme"
+msgstr "Yönetici teması"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:194 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:104
+msgid "Monaco Editor Theme"
+msgstr "Monaco düzenleyici teması"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:206 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:111
+msgid "Prism Theme"
+msgstr "Prism teması"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:223 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:118
+msgid "Use Snippets"
+msgstr "Kod parçacıklarını kullan"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:227 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:124
+msgid ""
+"This will update the options used globally, but you will need to reload the "
+"page for the changes to take effect."
+msgstr ""
+"Bu işlem genel olarak kullanılan seçenekleri günceller; ancak "
+"değişikliklerin geçerli olması için sayfayı yeniden yüklemeniz gerekir."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:249 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:115 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:100 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:90 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:137 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:43
+msgid "Code"
+msgstr "Kod"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:250 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:101 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:138
+msgid "View"
+msgstr "Görünüm"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:251 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:102 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:139
+msgid "Both"
+msgstr "İkisi de"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:257 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Undo"
+msgstr "Geri al"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:260 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Redo"
+msgstr "Yinele"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:270 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Find"
+msgstr "Bul"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:277 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Replace"
+msgstr "Değiştir"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:287 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:105 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:154
+msgid "Restore the editor to normal size."
+msgstr "Düzenleyiciyi normal boyutuna döndür."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:288 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:106 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:154
+msgid "Maximize the editor."
+msgstr "Düzenleyiciyi büyüt."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:292 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:106
+msgid "Editor view mode"
+msgstr "Düzenleyici görünüm modu"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:340 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:118
+msgid "Close"
+msgstr "Kapat"
+
+#: markdown-editor/packages/markdown-react-editor/components/FormTemplates.tsx:190 markdown-editor/packages/markdown-react-editor/dist/components/FormTemplates.js:63
+msgid "Open Other Settings"
+msgstr "Diğer ayarları aç"
+
+#: markdown-editor/packages/markdown-react-editor/components/Loading.tsx:43 markdown-editor/packages/markdown-react-editor/dist/components/Loading.js:18
+msgid "Loading"
+msgstr "Yükleniyor"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:14 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:113 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:10 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:88 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:365
+msgid "Text"
+msgstr "Metin"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:15 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:10
+msgid "Update text"
+msgstr "Metni güncelle"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:23 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:17
+msgid "This heading syntax cannot be edited."
+msgstr "Bu başlık sözdizimi düzenlenemez."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:29 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:22
+msgid "Heading level"
+msgstr "Başlık düzeyi"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:43 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:33
+msgid "Only fenced code blocks can be edited."
+msgstr "Yalnızca çitli kod blokları düzenlenebilir."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:48 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:38 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:123
+msgid "Language"
+msgstr "Dil"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:54 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:42 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:126
+msgid "Auto"
+msgstr "Otomatik"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:73 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:58
+msgid "Could not format the table."
+msgstr "Tablo biçimlendirilemedi."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:78 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:63
+msgid "Format table"
+msgstr "Tabloyu biçimlendir"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:87 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:72
+msgid "This link or image syntax cannot be edited."
+msgstr "Bu bağlantı veya görsel sözdizimi düzenlenemez."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:94 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77
+msgid "Alternative text"
+msgstr "Alternatif metin"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:94 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77
+msgid "Link text"
+msgstr "Bağlantı metni"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:97 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:190
+msgid "URL"
+msgstr "URL"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:98 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:195
+msgid "Title"
+msgstr "Başlık"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:103 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:80
+msgid "The input contains unsupported characters or the URL is empty."
+msgstr "Girdi desteklenmeyen karakterler içeriyor veya URL boş."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:108 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:85 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:200
+msgid "Update"
+msgstr "Güncelle"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:114 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:89 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:394 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:42
+msgid "Heading"
+msgstr "Başlık"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:116 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:117 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:118 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:91 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:92 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:93 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:434 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:44
+msgid "Table"
+msgstr "Tablo"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:119 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:94 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:112 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:47
+msgid "Link"
+msgstr "Bağlantı"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:120 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:111 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:48
+msgid "Image"
+msgstr "Görsel"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:28
+msgid "Add Image"
+msgstr "Görsel ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:34
+msgid "Add Blog Card"
+msgstr "Blog kartı ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:40
+msgid "Add Link"
+msgstr "Bağlantı ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:108 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:180
+msgid "Type"
+msgstr "Tür"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:117
+msgid "alt"
+msgstr "alternatif metin"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:118
+msgid "title"
+msgstr "başlık"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:119
+msgid "url"
+msgstr "URL"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:124
+msgid "Add"
+msgstr "Ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:152
+msgid "Insert Horizontal Rule"
+msgstr "Yatay çizgi ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:183
+msgid "Bulleted List"
+msgstr "Madde işaretli liste"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:184
+msgid "Numbered List"
+msgstr "Numaralı liste"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:190
+msgid "Length"
+msgstr "Uzunluk"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:194
+msgid "1 item"
+msgstr "1 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:195
+msgid "2 items"
+msgstr "2 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:196
+msgid "3 items"
+msgstr "3 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:197
+msgid "4 items"
+msgstr "4 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:198
+msgid "5 items"
+msgstr "5 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:199
+msgid "6 items"
+msgstr "6 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:200
+msgid "7 items"
+msgstr "7 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:201
+msgid "8 items"
+msgstr "8 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:202
+msgid "9 items"
+msgstr "9 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:203
+msgid "10 items"
+msgstr "10 öğe"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:211
+msgid "Insert List"
+msgstr "Liste ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:241
+msgid "Headers (comma separated)"
+msgstr "Başlıklar (virgülle ayrılmış)"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:247
+msgid "Rows"
+msgstr "Satırlar"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:251
+msgid "1 row"
+msgstr "1 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:252
+msgid "2 rows"
+msgstr "2 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:253
+msgid "3 rows"
+msgstr "3 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:254
+msgid "4 rows"
+msgstr "4 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:255
+msgid "5 rows"
+msgstr "5 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:256
+msgid "6 rows"
+msgstr "6 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:257
+msgid "7 rows"
+msgstr "7 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:258
+msgid "8 rows"
+msgstr "8 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:259
+msgid "9 rows"
+msgstr "9 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:260
+msgid "10 rows"
+msgstr "10 satır"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:268
+msgid "Insert Table"
+msgstr "Tablo ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:294
+msgid "Blockquote Text"
+msgstr "Alıntı metni"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:304
+msgid "Insert Blockquote"
+msgstr "Alıntı ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:317
+msgid "Bold"
+msgstr "Kalın"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:318
+msgid "Italic"
+msgstr "İtalik"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:319
+msgid "Strikethrough"
+msgstr "Üstü çizili"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:336
+msgid "Text to Decorate"
+msgstr "Biçimlendirilecek metin"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:344
+msgid "Insert"
+msgstr "Ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:345
+msgid "Syntax"
+msgstr "Sözdizimi"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:346
+msgid "Preview"
+msgstr "Önizleme"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:395
+msgid "Create a heading"
+msgstr "Başlık oluştur"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:413
+msgid "Link or Image"
+msgstr "Bağlantı veya görsel"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:414
+msgid "Insert a link or image"
+msgstr "Bağlantı veya görsel ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:420
+msgid "Horizontal Rule"
+msgstr "Yatay çizgi"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:421
+msgid "Add a horizontal rule"
+msgstr "Yatay çizgi ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:427
+msgid "List"
+msgstr "Liste"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:428
+msgid "Create a list"
+msgstr "Liste oluştur"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:435
+msgid "Create a table"
+msgstr "Tablo oluştur"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:441
+msgid "Blockquote"
+msgstr "Alıntı"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:442
+msgid "Add a blockquote"
+msgstr "Alıntı ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:448
+msgid "Decorate"
+msgstr "Biçimlendir"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:449
+msgid "Decorate text with bold or italic"
+msgstr "Metni kalın veya italik biçimlendir"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:144
+msgid "undo"
+msgstr "geri al"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:145
+msgid "redo"
+msgstr "yinele"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:149
+msgid "find"
+msgstr "bul"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:150
+msgid "replace"
+msgstr "değiştir"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:41
+msgid "Text Editor"
+msgstr "Metin düzenleyici"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:45
+msgid "Table Row"
+msgstr "Tablo satırı"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:46
+msgid "Table Cell"
+msgstr "Tablo hücresi"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:43
+msgid "title or url is empty"
+msgstr "başlık veya URL boş"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:53
+msgid "blog card load error"
+msgstr "blog kartı yükleme hatası"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:68
+msgid "Add blog card"
+msgstr "Blog kartı ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/ImageUploadEditor.tsx:85
+msgid "Add as WordPress"
+msgstr "WordPress olarak ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/ImageUploadEditor.tsx:88
+msgid "Add as Markdown"
+msgstr "Markdown olarak ekle"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/LinkEditor.tsx:29
+msgid "Accept"
+msgstr "Kabul et"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:26
+msgid "Text Update"
+msgstr "Metin güncellemesi"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:71
+msgid "format table"
+msgstr "tabloyu biçimlendir"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:95
+msgid "Heading Level"
+msgstr "Başlık düzeyi"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:185
+msgid "Link Text"
+msgstr "Bağlantı metni"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:42
+msgid "Context Services loading"
+msgstr "Bağlam hizmetleri yükleniyor"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:106
+msgid "Control Panel"
+msgstr "Kontrol paneli"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:109
+msgid "Settings Panel"
+msgstr "Ayarlar paneli"

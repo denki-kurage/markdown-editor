@@ -23,23 +23,26 @@ export type MarkdownCoreContextType =
     updateEditorContext: (context?: IAppContext) => void;
 }
 
-const MarkdownCoreContext = createContext<MarkdownCoreContextType>({
-    settings: {} as ISettings,
-    settingOptions: {} as ISettingOptions,
-    configurationStorage: {} as IConfigurationStorage,
-    updateEditorContext: () => {}
-});
+const MarkdownCoreContext = createContext<MarkdownCoreContextType | null>(null);
 
-export const useMarkdownCoreContext = () => useContext(MarkdownCoreContext);
+export const useMarkdownCoreContext = () =>
+{
+    const context = useContext(MarkdownCoreContext);
+    if (!context)
+    {
+        throw new Error("useMarkdownCoreContext must be used within a MarkdownCoreContextProvider from the same package instance");
+    }
+    return context;
+};
 
 /**
  * エディタの開発時にCoreSessionを取得する際は、useMarkdownCoreInstance/useMarkdownEditorContextではなくこちらを使用します。
  * エディタはMarkdownCoreReadyGuradの管轄外なのでeditorContext初期化前に直接アクセスすると例外が発生することがあります。
  */
-export const useMarkdownCoreSessionInternal = () => useContext(MarkdownCoreContext).coreSession;
+export const useMarkdownCoreSessionInternal = () => useMarkdownCoreContext().coreSession;
 export const useMarkdownCoreSession = () =>
 {
-    const session = useContext(MarkdownCoreContext).coreSession;
+    const session = useMarkdownCoreContext().coreSession;
     if(!session)
     {
         throw new Error("MarkdownCoreSession is not available. Ensure that you are using the MarkdownCoreContextProvider.");
@@ -103,8 +106,10 @@ export const MarkdownCoreContextProvider = ({ children, contextData, contextServ
             };
 
             setContextValue(value);
+
+            return () => markdownCore.dispose();
         }
-    }, [editorContext, settings, settingOptions, configurationStorage, updateEditorContext]);
+    }, [editorContext, settings, settingOptions, configurationStorage, updateEditorContext, createMarkdownCore]);
 
     return (
         <>

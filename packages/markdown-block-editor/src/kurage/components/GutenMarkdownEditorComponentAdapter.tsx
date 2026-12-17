@@ -7,16 +7,7 @@ import { CommandToolbarGroup } from "./CommandToolbarGroup";
 
 
 // Gutenberg-specific integration: move this section when extracting the Gutenberg version.
-const defaultTokenEditorComponentInfos: TokenEditorComponentItem[] = [
-    { type: 'text', label: 'Text Editor', component: TextTokenEditor },
-    { type: 'heading', label: 'Heading', component: HeadingTokenEditor },
-    { type: 'code', label: 'Code', component: CodeTokenEditor },
-    { type: 'table', label: 'Table', component: TableTokenEditor },
-    { type: 'tableRow', label: 'Table Row', component: TableTokenEditor },
-    { type: 'tableCell', label: 'Table Cell', component: TableTokenEditor },
-    { type: 'link', label: 'Link', component: ResourceTokenEditor },
-    { type: 'image', label: 'Image', component: ResourceTokenEditor },
-];
+type Translate = (text: string, domain?: string) => string;
 
 
 
@@ -24,6 +15,11 @@ const defaultTokenEditorComponentInfos: TokenEditorComponentItem[] = [
 
 export class GutenMarkdownEditorComponentAdapter extends MarkdownEditorComponentAdapter
 {
+    public constructor(private readonly __: Translate = text => text)
+    {
+        super();
+    }
+
     public getFormTemplates(contexts: ExtensionContexts): IFormTemplates
     {
         return {
@@ -40,17 +36,19 @@ export class GutenMarkdownEditorComponentAdapter extends MarkdownEditorComponent
 
     public getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
     {
-        return [...defaultTokenEditorComponentInfos];
+        const __ = this.__;
+        return [
+            { type: 'text', label: __('Text Editor', 'markdown-block-editor'), component: TextTokenEditor },
+            { type: 'heading', label: __('Heading', 'markdown-block-editor'), component: HeadingTokenEditor },
+            { type: 'code', label: __('Code', 'markdown-block-editor'), component: CodeTokenEditor },
+            { type: 'table', label: __('Table', 'markdown-block-editor'), component: TableTokenEditor },
+            { type: 'tableRow', label: __('Table Row', 'markdown-block-editor'), component: TableTokenEditor },
+            { type: 'tableCell', label: __('Table Cell', 'markdown-block-editor'), component: TableTokenEditor },
+            { type: 'link', label: __('Link', 'markdown-block-editor'), component: ResourceTokenEditor },
+            { type: 'image', label: __('Image', 'markdown-block-editor'), component: ResourceTokenEditor },
+        ];
     }
 
 
-    protected getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[]
-    {
-        return [];
-    }
 
-    protected getToolbarCommandItems(contexts: ExtensionContexts): ICommandItem[]
-    {
-        return [];
-    }
 }

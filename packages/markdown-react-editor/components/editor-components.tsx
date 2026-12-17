@@ -1,11 +1,10 @@
 import { ReactNode, useEffect, useMemo, useState } from "react";
-import { useMarkdownCoreContext, useMarkdownCoreSessionInternal, useMarkdownEditorAttributeContext, useMarkdownEditorComponentAdapter, useMarkdownEditorStateContext } from "../context";
+import { IContextServices, useMarkdownCoreContext, useMarkdownCoreSessionInternal, useMarkdownEditorAttributeContext, useMarkdownEditorComponentAdapter, useMarkdownEditorStateContext } from "../context";
 import { useEditorInterlocking } from "./useEditorInterlocking";
 import { ISnippet } from "@kurage/markdown-core";
 import { MarkdownEditorComponent, MarkdownViewerComponent } from "./EditorType";
 import { MarkdownViewer } from "./MarkdownViewer";
 import { MonacoEditor } from "./MonacoEditor";
-import { useExtensionContexts } from "../hooks";
 
 export type SplitPanelProps =
 {
@@ -24,7 +23,7 @@ export const SplitPanel = ({ height, children }: SplitPanelProps) =>
     const style = { height: isMax ? '100%' : height ?? '500px' };
 
     return (
-        <div className="markdown-block-editor split-panel" style={style}>
+        <div className="markdown-editor markdown-editor-split-panel" style={style}>
             {children}
         </div>
     )
@@ -81,8 +80,6 @@ type SplitterProps =
 }
 export const Splitter = ({ viewMode, leftComponent, rightComponent }: SplitterProps) =>
 {
-	const EditorComponent: MarkdownEditorComponent = MonacoEditor;
-
 	const isBoth = viewMode === 'both';
 	const both = { width: "50%" };
 	const full = { width: "100%" };
@@ -91,26 +88,32 @@ export const Splitter = ({ viewMode, leftComponent, rightComponent }: SplitterPr
 	
 	return (
 		<SplitPanel height={undefined /* editHeightは文字列の可能性もあるため保留 */}>
-			<div className="width-panel" style={styles[0]}>
+			<div className="markdown-editor-width-panel" style={styles[0]}>
                 {leftComponent}
 			</div>
-			<div className="width-panel" style={styles[1]}>
+			<div className="markdown-editor-width-panel" style={styles[1]}>
                 {rightComponent}
 			</div>
 		</SplitPanel>
 	)
 }
 
-export const TestPage = ({}) =>
+
+export const EditorPage = (_props: { contextServices: IContextServices }) =>
 {
     const { markdown } = useMarkdownEditorAttributeContext();
+    const adapter = useMarkdownEditorComponentAdapter();
+    const { EditorComponent, ViewerComponent } = useMemo(() => {
+        const EditorComponent = adapter.getEditorComponent(MonacoEditor);
+        const ViewerComponent = adapter.getViewerComponent(MarkdownViewer);
+        return { EditorComponent, ViewerComponent };
+    }, [adapter]);
+
     return (
         <Splitter
             viewMode="both"
-            leftComponent={<EditorComponentPanel editorComponent={MonacoEditor} />}
-            rightComponent={<SyncroViewer markdown={markdown} viewerComponent={MarkdownViewer} />}
+            leftComponent={<EditorComponentPanel editorComponent={EditorComponent} />}
+            rightComponent={<SyncroViewer markdown={markdown} viewerComponent={ViewerComponent} />}
         />
     )
 }
-
-

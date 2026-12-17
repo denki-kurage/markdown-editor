@@ -3,8 +3,8 @@ import { ISettings } from "../ISettings";
 import { useMarkdownCoreContext, useMarkdownCoreInstance, useMarkdownEditorAttributeContext, useMarkdownEditorComponentAdapter, useMarkdownEditorContext, useMarkdownEditorStateContext } from "../context";
 import { useComponentViewModels } from "./ComponentViewModelContext";
 import { ISettingOptions } from "../ISettingOptions";
-import { __ } from "../locale";
-import { ICommandItem } from "@kurage/markdown-core";
+import { useLocalize } from "../context/localize-context";
+import { ICommandItem, IRootCommandItem } from "@kurage/markdown-core";
 import { ExtensionContexts, ExtensionSettingsProps, useExtensionContexts } from "../hooks";
 
 export type DialogTemplateProps =
@@ -147,7 +147,7 @@ export type PanelProps =
 
 export type CommandToolbarProps =
 {
-    root: ICommandItem;
+    root: IRootCommandItem;
 }
 
 
@@ -178,6 +178,7 @@ export const useFormTemplates = () =>
 
 export const SettingForms = () =>
 {
+    const __ = useLocalize();
     const formTemplates = useFormTemplates();
 	const { DialogTemplate, EditorSettingComponent, OtherSettingComponent, ExtensionSettingComponents } = formTemplates;
     const extensionContexts = useExtensionContexts();

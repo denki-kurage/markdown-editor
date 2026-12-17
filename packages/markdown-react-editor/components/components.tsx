@@ -1,5 +1,5 @@
 import { ICommandItem } from '@kurage/markdown-core';
-import { filterActiveCommands, LoadingPanel, MarkdownCommandType, useMarkdownEditorStateContext } from '@kurage/markdown-react-editor'
+import { LoadingPanel, MarkdownCommandType, useMarkdownEditorStateContext } from '@kurage/markdown-react-editor'
 import { useExtensionContexts } from "@kurage/markdown-react-editor";
 import { useMarkdownEditorComponentAdapter } from "@kurage/markdown-react-editor";
 import { filterTokenEditorComponents } from "@kurage/markdown-react-editor";
@@ -59,49 +59,21 @@ export const useTokenEditors = () =>
 }
 
 
-export const useSideToolbar = () =>
+// ツールバーに表示するコマンドをフィルタリングして返します。
+export const useToolbarCommandItems = () =>
 {
     const contexts = useExtensionContexts();
     const editorComponentAdapter = useMarkdownEditorComponentAdapter();
 
-    const activeCommandItems = useMemo(() => {
-        const items = editorComponentAdapter.getCommandItems(contexts, MarkdownCommandType.Sidebar);
-        return filterActiveCommands(items);
+    const rootCommandItems = useMemo(() => {
+        const root = editorComponentAdapter.getToolbarRootCommandItem(contexts);
+
+        // 孫を持つ子コマンドの場合はコマンドを持たないとして表示します。
+        // コマンドを持っている場合は実行可能かどうかを確認します。
+        return (root.children ?? []).filter(child => !child.command || child.command?.canExecute());
+
     }, [contexts, editorComponentAdapter]);
-    
-    const adapter = useMarkdownEditorComponentAdapter();
-    const { ToolbarGroup, PanelComponent } = adapter.getFormTemplates(contexts);
 
-    console.log(activeCommandItems)
-
-    const x = (
-        <PanelComponent title="Commands">
-            <style type="text/css">{iconDisabled}</style>
-
-            <div className="command-inspector">
-                {
-                    activeCommandItems.map(ci => {
-                        return (
-                            <>
-                                { ci.children?.map(c2 => {
-
-                                    return (
-                                        <>
-                                            <p style={{marginBottom: ".1em"}}>{c2.label} ({ci.label})</p>
-
-                                            <ToolbarGroup root={c2} />
-                                        </>
-                                    )
-                                })}
-                            </>
-                        )
-                    })
-                }
-            </div>
-
-        </PanelComponent>
-    );
-    return x;
+    return rootCommandItems;
 }
-
 

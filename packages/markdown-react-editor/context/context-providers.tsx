@@ -1,4 +1,4 @@
-import { ComponentType, createContext, ReactNode, useCallback, useContext, useId, useMemo, useState } from "react";
+import { ComponentType, createContext, ReactNode, useCallback, useContext, useEffect, useId, useMemo, useState } from "react";
 import { IConfigurationStorage, MarkdownCore } from "@kurage/markdown-core";
 import { MarkdownEditorAttributeContextProvider } from "./markdown-editor-attribute-context";
 import { MarkdownCoreContextProvider } from "./markdown-core-context";
@@ -31,9 +31,10 @@ export type MarkdownEditorProviderProps = {
 };
 
 
+
 export const createDefaultContextServices = (): IContextServices => { 
     return {
-        createComponentAdapter: () => new DefaultMarkdownEditorComponentAdapter(),
+        createComponentAdapter: translate => new DefaultMarkdownEditorComponentAdapter(translate),
         localizedText: (text: string) => text,
         createMarkdownCore: (editorContext, configurationStorage) => new MarkdownCore(editorContext, configurationStorage),
         parseSaveMarkdown,
@@ -58,7 +59,7 @@ export const MarkdownEditorProvider = ({
             viewModels={{ settingsViewModel }}
             clientId={clientId}
             blockEditorProps={{}}
-            loadingComponent={<p>Loading...</p>}
+            loadingComponent={<p>{contextServices.localizedText('Loading...', 'markdown-block-editor')}</p>}
         >
             {children}
         </ContextProviders>
@@ -90,8 +91,8 @@ export const ContextProviders = ({
     blockEditorProps,
 }: ContextProvidersProps) => {
     
-    const componentAdapter = useMemo(() => contextServices.createComponentAdapter(), [contextServices]);
-    const localize = (text: string, domain?: string) => contextServices.localizedText(text, domain);
+    const localize = useCallback((text: string, domain?: string) => contextServices.localizedText(text, domain), [contextServices]);
+    const componentAdapter = useMemo(() => contextServices.createComponentAdapter(localize), [contextServices, localize]);
 
     return (
         <LoadingContext messageNode={loadingComponent}>

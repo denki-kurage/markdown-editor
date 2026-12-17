@@ -3,6 +3,7 @@ import { ISettingOptions } from "../ISettingOptions";
 import { ISettings } from "../ISettings";
 import { IMarkdownBlockEditorState } from "../type";
 import { IMarkdownEditorComponentAdapter } from "../IMarkdownEditorComponentAdapter";
+import type { Translate } from "./localize-context";
 
 
 export interface IContextData
@@ -16,11 +17,11 @@ export interface IContextData
 export interface IContextServices
 {
     createMarkdownCore: (editorContext: IAppContext, configurationStorage: IConfigurationStorage) => MarkdownCore;
-    createComponentAdapter: () => IMarkdownEditorComponentAdapter;
+    createComponentAdapter: (translate?: Translate) => IMarkdownEditorComponentAdapter;
     parseSaveMarkdown(markdown: string): string;
     standardizeReturnKey: (markdown: string) => string;
     updateAttributes: (attributes: Partial<MarkdownDocumentAttributes>) => void;
-    localizedText: (text: string, domain?: string) => string;
+    localizedText: Translate;
 }
 
 export type MarkdownContextServices =
@@ -38,4 +39,3 @@ export type MarkdownDocumentAttributes =
     html: string;
 };
 export type MarkdownViewMode = "code" | "view" | "both";
-

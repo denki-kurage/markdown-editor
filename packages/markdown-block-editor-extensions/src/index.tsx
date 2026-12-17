@@ -14,22 +14,12 @@ registerBlockType( metadata.name, {
 import { addAction, addFilter } from '@wordpress/hooks';
 import './style.scss';
 import './token-viewer.scss';
-import { ExtensionContexts, IFormTemplates, TokenEditorComponentItem, IContextServices } from '@kurage/markdown-react-editor';
+import type { IContextServices, IMarkdownViewerCallbacks, MarkdownViewerProps } from '@kurage/markdown-react-editor';
 import { ExMarkdownCore } from '@kurage/markdown-core-extensions';
-import { GutenMarkdownEditorComponentAdapter } from '@kurage/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter';
 import TokenExplorer from './token-explorer';
 import { ListItemEditor } from './token-editors';
-import { ICommandItem, IConfigurationStorage, ISnippet, IToken, MarkdownCore } from '@kurage/markdown-core';
+import { ICommandItem, IConfigurationStorage, ISnippet, IToken, MarkdownCore, IRootCommandItem } from '@kurage/markdown-core';
 import { ExtensionSettings } from './ExtensionSettings';
-
-
-console.log("############# bef save")
-console.log("############ aft save")
-
-
-
-
-
 
 
 
@@ -69,57 +59,38 @@ console.log("★★★★★★★★★★★★★★★★★★★★★★�
 
 
 
-class ExGutenMarkdownEditorComponentAdapter extends GutenMarkdownEditorComponentAdapter
-{
-
-	public getFormTemplates(contexts: ExtensionContexts): IFormTemplates
-	{
-		const t = super.getFormTemplates(contexts);
-		t.ExtensionSettingComponents.push(ExtensionSettings);
-		return t;
-	}
-
-	public getExtensionComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
-	{
-		const items = super.getExtensionComponents(contexts);
-		items.push({
-			type: '',
-			label: 'Token Explorer',
-			component: TokenExplorer
-		})
-		return items;
-	}
-
-	public getTokenEditorComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
-	{
-		const items = super.getTokenEditorComponents(contexts);
-		items.push({ type: 'listItem', label: 'List Item', component: ListItemEditor });
-		return items;
-	}
-
-	protected getSidebarCommandItems(contexts: ExtensionContexts): ICommandItem[]
-	{
-		const commands = super.getSidebarCommandItems(contexts);
-		const { coreContext } = contexts;
-		const core = coreContext.coreSession?.markdownCore;
-		if(core instanceof ExMarkdownCore)
-		{
-			const cmap = core.table.getCommandsMap();
-			commands.push(cmap);
-		}
-		return commands;
-	}
-}
-
-
 addFilter(
 	'markdown_block_editor_context_services',
 	'kurage/markdown-block-editor-extensions',
 	(contextServices: IContextServices) =>
 	{
+		const createComponentAdapter: IContextServices['createComponentAdapter'] = (translate) =>
+		{
+			const adapter = contextServices.createComponentAdapter(translate);
+			return {
+				getFormTemplates: (contexts) => {
+					const templates = adapter.getFormTemplates(contexts);
+					return { ...templates, ExtensionSettingComponents: [...templates.ExtensionSettingComponents, ExtensionSettings] };
+				},
+				getExtensionComponents: (contexts) => [
+					...adapter.getExtensionComponents(contexts),
+					{ type: '', label: 'Token Explorer', component: TokenExplorer }
+				],
+				getTokenEditorComponents: (contexts) => [
+					...adapter.getTokenEditorComponents(contexts),
+					{ type: 'listItem', label: 'List Item', component: ListItemEditor }
+				],
+				getToolbarRootCommandItem: (contexts) => adapter.getToolbarRootCommandItem(contexts),
+				getEditorComponent: (defaultComponent) => adapter.getEditorComponent(defaultComponent),
+				getViewerComponent: (defaultComponent) => {
+					const ViewerComponent = adapter.getViewerComponent(defaultComponent);
+					return (props: MarkdownViewerProps) => <ViewerComponent {...props} callbacks={callbacks} />;
+				}
+			};
+		}
 		return {
 			...contextServices,
-			createComponentAdapter: () => new ExGutenMarkdownEditorComponentAdapter(),
+			createComponentAdapter,
 			createMarkdownCore: (editorContext, configurationStorage) => new ExMarkdownCore(editorContext, configurationStorage)
 		} as IContextServices;
 	}
@@ -175,7 +146,6 @@ const selectedDomFromToken = (token: IToken, doc: Document) =>
 	}
 };
 
-/** TODO: これをどうやってViewerに渡すか検討中 */
 const callbacks : IMarkdownViewerCallbacks = {
 	onDomChanged: (doc: any, markdown: string, getTokenContext: any) =>
 	{
@@ -226,7 +196,5 @@ const callbacks : IMarkdownViewerCallbacks = {
 		}
 	}
 };
-
-
 
 

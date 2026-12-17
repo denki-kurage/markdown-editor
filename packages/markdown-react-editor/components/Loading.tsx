@@ -4,6 +4,7 @@ import {
 	type CSSProperties,
 	type ReactNode,
 } from 'react';
+import { useLocalizeOrDefault } from '../context/localize-context';
 
 export type LoadingProps = {
 	isLoading: boolean;
@@ -25,7 +26,9 @@ const overlayStyle: CSSProperties = {
 	justifyContent: 'center',
 };
 
-export const LoadingOverlay = ( { children }: { children: ReactNode } ) => (
+export const LoadingOverlay = ( { children }: { children: ReactNode } ) => {
+	const __ = useLocalizeOrDefault();
+	return (
 	<>
 		<div
 			aria-hidden="true"
@@ -37,7 +40,7 @@ export const LoadingOverlay = ( { children }: { children: ReactNode } ) => (
 		/>
 		<div
 			role="status"
-			aria-label="Loading"
+			aria-label={__('Loading', 'markdown-block-editor')}
 			style={ {
 				...overlayStyle,
 				textAlign: 'center',
@@ -46,7 +49,8 @@ export const LoadingOverlay = ( { children }: { children: ReactNode } ) => (
 			{ children }
 		</div>
 	</>
-);
+	);
+};
 
 const NativeLoadingSpinner = () => (
 	<>

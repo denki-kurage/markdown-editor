@@ -6,6 +6,7 @@
     "target": "ESNext",
     "lib": ["DOM", "ESNext"],
     "sourceMap": true,
+    "declarationMap": true,
     "rootDir": "./src",
     "outDir": "./dist",
     "esModuleInterop": false,

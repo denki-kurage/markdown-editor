@@ -1,4 +1,4 @@
-import { useMarkdownTokenContext } from "../context/markdown-token-context";
+import { MarkdownTokenContextType, useMarkdownTokenContext } from "../context/markdown-token-context";
 
 import { useCallback, useEffect, useRef } from "react";
 import { useMarkdownEditorStateContext } from "../context/markdown-editor-state-context";
@@ -6,6 +6,8 @@ import { useThemes } from "../hooks";
 import { parseEditMarkdown } from "../parser";
 import { DefaultLoading } from "./Loading";
 import { MarkdownViewerProps } from "./EditorType";
+import { IDisposable } from "@kurage/markdown-core/src/component-model/IDisposable";
+import { IToken } from "@kurage/markdown-core/src/IToken";
 
 export const getDoms = (iframe: HTMLIFrameElement|undefined|null) =>
 {
@@ -31,11 +33,21 @@ export const createJsScriptElement = (src: string) =>
     return script;
 }
 
-export const MarkdownViewer = ({ markdown, setWindow }: MarkdownViewerProps) =>
+export interface IMarkdownViewerCallbacks
+{
+    onDomChanged?: (doc: Document, markdown: string, tokenContextCallback: () => MarkdownTokenContextType) => void;
+    onHeaderInitialized?: (doc: Document) => void;
+    onSingleTokenChanged?: (token: IToken, doc: Document) => IDisposable;
+}
+
+
+export const MarkdownViewer = ({ markdown, setWindow, callbacks }: MarkdownViewerProps) =>
 {
     const { isEditing } = useMarkdownEditorStateContext();
     const tokenContext = useMarkdownTokenContext();
+    const { singleToken } = tokenContext;
     const { prismPath, adminPath } = useThemes();
+    const { onDomChanged, onHeaderInitialized, onSingleTokenChanged } = callbacks ?? {};
 
     const frameRef = useRef<HTMLIFrameElement>(null);
 
@@ -52,6 +64,8 @@ export const MarkdownViewer = ({ markdown, setWindow }: MarkdownViewerProps) =>
             // @ts-ignore
             window.Prism?.highlightAllUnder(doc);
 
+            // doAction('markdown_block_editor_dom_changed', doc, markdown, () => tokenContext);
+            onDomChanged?.(doc, markdown, () => tokenContext);
         }
     
     }, [tokenContext]);
@@ -90,6 +104,9 @@ export const MarkdownViewer = ({ markdown, setWindow }: MarkdownViewerProps) =>
                 doc.head.appendChild(link);
             }
             
+
+            // doAction('markdown_block_editor_header_initalize', doc);
+            onHeaderInitialized?.(doc);
         }
     }, [adminPath, prismPath]);
 
@@ -113,12 +130,29 @@ export const MarkdownViewer = ({ markdown, setWindow }: MarkdownViewerProps) =>
             setWindow(win);
         }
     }, [frameRef.current]);
+
+
+
+    // 選択トークンの位置までスクロールとハイライト
+    useEffect(() => {
+        if(singleToken && frameRef.current)
+        {
+            const { doc } = getDoms(frameRef.current);
+            if(doc)
+            {
+                const disposable = onSingleTokenChanged?.(singleToken, doc);
+                return () => disposable?.dispose();
+            }
+
+            return () => {};            
+        }
+    }, [singleToken]);
+
     
     return (
         <div>
-            <iframe className='width-panel' ref={frameRef}></iframe>
+            <iframe className='markdown-editor-width-panel' ref={frameRef}></iframe>
             <DefaultLoading isLoading={isEditing} />
         </div>
     )
 }
-

@@ -11,8 +11,7 @@ import * as eaw from "eastasianwidth";
 
 import type { editor as EditorType, IDisposable as IMonacoDisposable } from 'monaco-editor';
 
-// @ts-ignore
-import { __ } from "./locale";
+import type { Translate } from "./context/localize-context";
 
 
 class Utils
@@ -84,7 +83,8 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
         private readonly model: editorType.ITextModel,
         private readonly editor: editorType.IStandaloneCodeEditor,
         private readonly configurationStorage: IConfigurationStorage,
-        private readonly snippets: ISnippet[] = []
+        private readonly snippets: ISnippet[] = [],
+        private readonly translate: Translate = text => text
     )
     {
         this.decorator = new MonacoDecorator(editor, monaco);
@@ -95,6 +95,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
 
     private initInternalRegister()
     {
+        const __ = this.translate;
 
         // [] の終了括弧が閉じるかどうかを捕捉するために必要。
         let previousContent = this.editor.getValue();
@@ -112,6 +113,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                     triggerCharacters: ['x'],
                     provideCompletionItems: (model: any, pos: any, content: any, token: any) =>
                     {
+                        if (model !== this.model) return { suggestions: [] };
                         if(pos.column === 3)
                         {
                             const txt = model.getLineContent(pos.lineNumber).substring(0, 2);
@@ -161,6 +163,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                     triggerCharacters: ['`', '~'],
                     provideCompletionItems: (model: any, pos: any, context: any, token: any) =>
                     {
+                        if (model !== this.model) return { suggestions: [] };
                         const line = model.getLineContent(pos.lineNumber).trim();
 
 
@@ -179,7 +182,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                                     sortText: index.toString().padStart(3, '0'),
                                     label: { label: lang.name, detail: ` (${lang.label})`},
                                     kind: this.monaco.languages.CompletionItemKind.Snippet,
-                                    detail: __(`Insert code block for ${lang.label}.`, 'markdown-block-editor') as string,
+                                    detail: __('Insert code block for %s.', 'markdown-block-editor').replace('%s', () => lang.label),
                                     insertText: `${lang.name}${breaks}`,
                                     insertTextRules: this.monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
                                     command: { id: 'markdown.code.changed', arguments: [lang.name] },
@@ -199,6 +202,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                     triggerCharacters: ['!', '['],
                     provideCompletionItems: (model: any, pos: any, context: any, token: any) =>
                     {
+                        if (model !== this.model) return { suggestions: [] };
                         const triggerChar = context.triggerCharacter;
                         
                         if(!triggerChar)
@@ -239,7 +243,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
             
             this.monaco.editor.addEditorAction({
                 id: 'markdown.code.changed',
-                label: 'RECENT CODE',
+                label: __('RECENT CODE', 'markdown-block-editor'),
                 run: (editor: any, ...args: any[]) =>
                 {
                     this.configurationHelper.updateRecentCodeLanguage(args[0]);
@@ -252,6 +256,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                     triggerCharacters: ['#'],
                     provideCompletionItems: (model: any, pos: any, context: any, token: any) =>
                     {
+                        if (model !== this.model) return { suggestions: [] };
                         if(context.triggerCharacter === '#')
                         {
                             const line = model.getLineContent(pos.lineNumber);
@@ -271,7 +276,11 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                                     preselect,
                                     label: `${Heading} ${index} ${detail ? `- ${detail}` : ''}`,
                                     kind: this.monaco.languages.CompletionItemKind.Snippet,
-                                    detail: __('Insert Heading level ${index} ${detail}.', 'markdown-block-editor') as string,
+                                    detail: (isCurrent
+                                        ? __('Insert Heading level %s (current level).', 'markdown-block-editor')
+                                        : isLower
+                                            ? __('Insert Heading level %s (lower level).', 'markdown-block-editor')
+                                            : __('Insert Heading level %s.', 'markdown-block-editor')).replace('%s', String(index)),
                                     insertText: Heading,
                                     additionalTextEdits: [{ range, text: '' }],
                                     //range
@@ -319,6 +328,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                      */
                     provideCompletionItems: (model: any, pos: any, context: any, token: any) =>
                     {
+                        if (model !== this.model) return { suggestions: [] };
                         const text = model.getValueInRange({
                             startLineNumber: pos.lineNumber,
                             startColumn: Math.max(pos.column - 3, 1),
@@ -335,7 +345,7 @@ export class MonacoEditorContext implements IAppContext, IDisposable, IEventsIni
                         // 
                         const items = this.snippets.filter(s => s.prefix.includes(text) || 'snippet: '.includes(text)).map(s => {
                             return <languages.CompletionItem>{
-                                label: `snippet: ${s.prefix}`,
+                                label: __('snippet: %s', 'markdown-block-editor').replace('%s', () => s.prefix),
                                 kind: this.monaco.languages.CompletionItemKind.Snippet,
                                 detail: s.description,
                                 insertText: s.body,
@@ -634,4 +644,3 @@ export class MonacoDecorator implements IMonacoDisposable
     }
 
 }
-

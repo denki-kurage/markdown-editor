@@ -1,16 +1,16 @@
 import { Button, TextControl } from "@wordpress/components";
-import { __ } from "@wordpress/i18n";
 import  { useCallback, useState } from "@wordpress/element";
 import { ogpGenerator } from "@kurage/markdown-react-editor";
 import { store as noticesStore } from "@wordpress/notices";
 import { useDispatch } from "@wordpress/data";
 import { AddBlogCardParams, MarkdownCore } from "@kurage/markdown-core";
-import { useMarkdownCoreInstance } from "@kurage/markdown-react-editor";
+import { useMarkdownCoreInstance, useTranslator } from "@kurage/markdown-react-editor";
 
 
 
 const BlogCardGenerator = ({ onExecuted }: { onExecuted: () => void}) =>
 {
+    const __ = useTranslator();
     const [url, setUrl] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -40,7 +40,7 @@ const BlogCardGenerator = ({ onExecuted }: { onExecuted: () => void}) =>
 
                 if(!title || !url)
                 {
-                    throw new Error('title or url is empty');
+                    throw new Error(__('title or url is empty', 'markdown-block-editor'));
                 }
 
                 const p: AddBlogCardParams = { url, title, image };
@@ -50,13 +50,13 @@ const BlogCardGenerator = ({ onExecuted }: { onExecuted: () => void}) =>
         }
         catch(e: any)
         {
-            const em = e.message ?? 'blog card load error';
+            const em = e.message ?? __('blog card load error', 'markdown-block-editor');
             setError(em);
             createErrorNotice(em, { type: 'snackbar' })
         }
 
         setLoading(false);
-    }, [url]);
+    }, [url, __, markdownCore, onExecuted, createErrorNotice]);
 
     const style = error ? { borderColor: 'red', borderStyle: 'solid', borderWidth: 1 } : {};
 

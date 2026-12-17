@@ -3,13 +3,12 @@ import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, Spinner } from '@wordpress/components';
 
 import AppToolbars from './components/AppToolbars';
-import { useEditorInterlocking } from '@kurage/markdown-react-editor/components/useEditorInterlocking';
 
-import { ContextProviders, ControlForms, SettingForms, useExtensionContexts, useMarkdownEditorComponentAdapter, useSideToolbar, useTokenEditors } from '@kurage/markdown-react-editor';
+import { ContextProviders, ControlForms, SettingForms, useTokenEditors, EditorPage, IContextServices, useTranslator } from '@kurage/markdown-react-editor';
 //import Prism from 'prismjs'
 
+import '@kurage/markdown-react-editor/editor.css';
 import './editor.scss';
-import { MarkdownViewer } from '@kurage/markdown-react-editor'
 import { __ } from '@wordpress/i18n';
 import { createWordPressServiceContexts, useWordPressComponentViewModels, useWordPressProperties } from "./use-wordpress";
 import { useMarkdownEditorStateContext } from "@kurage/markdown-react-editor";
@@ -19,8 +18,6 @@ import { ISnippet } from "@kurage/markdown-core";
 import { applyFilters } from "@wordpress/hooks";
 import { MarkdownEditorComponent } from "@kurage/markdown-react-editor";
 import { MonacoEditor } from "@kurage/markdown-react-editor";
-import { TestPage } from "@kurage/markdown-react-editor/components/editor-components";
-
 
 const str = `
 | fruits | price | color  | pr |
@@ -42,7 +39,7 @@ const Edit = ({ attributes, setAttributes, ...props }: any) =>
 
 	if(!properties || !componentViewModels || !contextServices)
 	{
-		return <p>Context Services loading</p>
+		return <p>{__('Context Services loading', 'markdown-block-editor')}</p>
 	}
 
 	return (
@@ -53,7 +50,7 @@ const Edit = ({ attributes, setAttributes, ...props }: any) =>
 			blockEditorProps={props}
 			viewModels={componentViewModels}
 			loadingComponent={<Spinner />} >
-			<InternalBlockEditor />
+			<InternalBlockEditor contextServices={contextServices} />
 		</ContextProviders>
 	);
 	
@@ -64,7 +61,7 @@ const EditMemo = memo(Edit);
 export default EditMemo;
 
 
-export const InternalBlockEditor = () =>
+export const InternalBlockEditor = ({ contextServices }: { contextServices: IContextServices }) =>
 {
 	const { editorState, blockEditorProps } = useMarkdownEditorStateContext();
 	const { isSelected } = blockEditorProps;
@@ -72,18 +69,15 @@ export const InternalBlockEditor = () =>
 	return (
 		<div { ...useBlockProps({ className }) }>
 			<div className="wp-block-kurage-worker-markdown-block-editor-label">Markdown Block Editor</div>
-			<EditorPanel />
+			<EditorPanel contextServices={contextServices} />
 		</div>
 	)
 }
 
-const EditorPanel = () =>
+const EditorPanel = ({ contextServices }: { contextServices: IContextServices }) =>
 {
 	const { editHeight } = useMarkdownEditorAttributeContext();
 	const tokenEditors = useTokenEditors();
-	const sideToolbars = useSideToolbar();
-
-	console.log(sideToolbars)
 
 	return (
 		<>
@@ -92,12 +86,9 @@ const EditorPanel = () =>
 				<AppToolbars />
 			</MarkdownCoreReadyGuard>
  
- 			<TestPage />
+ 			<EditorPage contextServices={contextServices} />
 
 			<MarkdownCoreReadyGuard>
-				<InspectorControls>
-					{ sideToolbars }
-				</InspectorControls>
 				<InspectorControls>
 					{ tokenEditors }
 				</InspectorControls>
@@ -109,6 +100,7 @@ const EditorPanel = () =>
 
 const ControlPanelInspector = () =>
 {
+	const __ = useTranslator();
 	return (
 		<InspectorControls>
 			<PanelBody title={__('Control Panel', 'markdown-block-editor')}>
@@ -120,5 +112,3 @@ const ControlPanelInspector = () =>
 		</InspectorControls>
 	)
 }
-
-

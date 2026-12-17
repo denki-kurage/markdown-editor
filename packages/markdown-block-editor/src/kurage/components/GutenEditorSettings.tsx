@@ -1,6 +1,5 @@
 import { Button, CheckboxControl, Flex, FlexItem, Modal, Panel, PanelBody, RangeControl, SelectControl, Spinner, TextControl } from "@wordpress/components";
-import { __ } from "@wordpress/i18n";
-import { EditorSettingTemplateProps, OtherSettingTemplateProps, DialogTemplateProps, ControlPanelTemplateProps, LoadingProps } from "@kurage/markdown-react-editor";
+import { EditorSettingTemplateProps, OtherSettingTemplateProps, DialogTemplateProps, ControlPanelTemplateProps, LoadingProps, useTranslator } from "@kurage/markdown-react-editor";
 import React, { ReactNode, useMemo, useState } from "react";
 import { LoadingOverlay } from "@kurage/markdown-react-editor";
 
@@ -27,6 +26,7 @@ export const GutenDialogComponent = ({ label, children }: DialogTemplateProps) =
 
 export const GutenEditorSettings = ({ settings, fontFamily, fontSize, isLoading, errorMessage, onFontFamilyChange, onFontSizeChange }: EditorSettingTemplateProps) =>
 {
+    const __ = useTranslator();
 
     return (
         <>
@@ -42,7 +42,7 @@ export const GutenEditorSettings = ({ settings, fontFamily, fontSize, isLoading,
             
             {/* 独自の等幅フォントを直接入力 */}
             <InputBox
-                text="Apply"
+                text={__('Apply', 'markdown-block-editor')}
                 value={fontFamily}
                 onChanged={onFontFamilyChange}
                 onClicked={() => onFontFamilyChange(fontFamily)} />
@@ -61,6 +61,7 @@ export const GutenEditorSettings = ({ settings, fontFamily, fontSize, isLoading,
 
 export const GutenOtherSettings = ({ settings, recentCodeLanguages, settingOptions, updateSettings }: OtherSettingTemplateProps) =>
 {
+    const __ = useTranslator();
     const { frontTheme, adminTheme, monacoTheme, prismTheme, previewInterval, useSnippets } = settings;
     const { frontThemes, adminThemes, prismThemes, monacoThemes } = settingOptions;
     const { frontThemeOptions, adminThemeOptions, prismThemeOptions, monacoThemeOptions } = useMemo(() => {
@@ -129,15 +130,14 @@ export const GutenOtherSettings = ({ settings, recentCodeLanguages, settingOptio
 }
 
 type EditMode = "code"|"view"|"both";
-const splitOptions = [
-    ['code', 'Code'],
-    ['view', 'View'],
-    ['both', 'Both']
-].map(([k, v]) => ({ value: k, label: v}))
-
 export const GutenControlPanel = ({ maximized, viewMode, undo, redo, openFindDialog, openReplaceDialog, onMaximizeChanged, onPanelChange }: ControlPanelTemplateProps) =>
 {
-
+    const __ = useTranslator();
+    const splitOptions = [
+        { value: 'code', label: __('Code', 'markdown-block-editor') },
+        { value: 'view', label: __('View', 'markdown-block-editor') },
+        { value: 'both', label: __('Both', 'markdown-block-editor') }
+    ];
     return (
         <>
             <div className="markdown-block-editor-button-group markdown-block-editor-margin-vertical" >

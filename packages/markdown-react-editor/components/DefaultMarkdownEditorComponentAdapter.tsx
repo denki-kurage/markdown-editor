@@ -4,6 +4,8 @@ import { MarkdownEditorComponentAdapter, TokenEditorComponentItem } from "../IMa
 import { CommandToolbarProps, IFormTemplates, PanelProps } from "./FormTemplates";
 import { DefaultControlPanel, DefaultDialogComponent, DefaultEditorSettingForm, DefaultOtherSettingsForm } from "./DefaultForms";
 import { DefaultLoading } from "./Loading";
+import { createTokenEditorItems } from "./default-text-editors";
+import type { Translate } from "../context/localize-context";
 
 
 const DefaultPanel = ({ title, children }: PanelProps) =>
@@ -61,6 +63,11 @@ const defaultForms: IFormTemplates = {
 
 export class DefaultMarkdownEditorComponentAdapter extends MarkdownEditorComponentAdapter
 {
+    public constructor(private readonly localize: Translate = text => text)
+    {
+        super();
+    }
+
     public getFormTemplates(contexts: ExtensionContexts): IFormTemplates
     {
         return defaultForms;
@@ -68,16 +75,11 @@ export class DefaultMarkdownEditorComponentAdapter extends MarkdownEditorCompone
 
     public getExtensionComponents(contexts: ExtensionContexts): TokenEditorComponentItem[]
     {
-        return [];
+        /** TODO: ウェブ版ではなくこっちにデフォルトフォームを追加 */
+        return createTokenEditorItems(this.localize);
     }
 
-    public getCommandItems(contexts: ExtensionContexts, type: string): ICommandItem[]
-    {
-        return [];
-    }
 }
-
-
 
 
 

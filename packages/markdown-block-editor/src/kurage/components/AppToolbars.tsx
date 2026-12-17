@@ -1,4 +1,3 @@
-// @ts-ignore
 import { BlockControls } from '@wordpress/block-editor';
 import {
 	Modal,
@@ -8,23 +7,18 @@ import {
 } from '@wordpress/components';
 import { useMemo, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
-import { __ } from '@wordpress/i18n';
 import BlogCardGenerator from './dialogs/BlogCardGenerator';
 import { CommandToolbarGroup } from './CommandToolbarGroup';
 import ImageUploadEditor from './dialogs/ImageUploadEditor';
 import { LinkEditor } from './dialogs/LinkEditor';
-import { MarkdownCommandType, useExtensionContexts } from '@kurage/markdown-react-editor';
-import { useMarkdownEditorComponentAdapter } from '@kurage/markdown-react-editor';
-import { filterActiveCommands } from '@kurage/markdown-react-editor';
+import { MarkdownCommandType, useToolbarCommandItems, useTranslator } from '@kurage/markdown-react-editor';
+
 
 const AppToolbars = () => {
-	const contexts = useExtensionContexts();
-	const componentAdapter = useMarkdownEditorComponentAdapter();
-	const activeCommandItems = useMemo(() => {
-		const commands = componentAdapter.getCommandItems(contexts, MarkdownCommandType.Toolbar);
-		return filterActiveCommands(commands);
-	}, [contexts, componentAdapter]);
-	
+
+	const __ = useTranslator();
+	const toolbarCommandItems = useToolbarCommandItems();
+
 	return (
 		<>
 			<BlockControls>
@@ -51,8 +45,8 @@ const AppToolbars = () => {
 			</BlockControls>
 
 			<BlockControls>
-				{ activeCommandItems.map( ( item ) => (
-					<CommandToolbarGroup key={ item.name } root={ item } />
+				{ toolbarCommandItems.map( ( rootCommandItem ) => (
+					<CommandToolbarGroup key={ rootCommandItem.name } root={ rootCommandItem } />
 				) ) }
 			</BlockControls>
 		</>

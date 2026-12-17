@@ -1,4 +1,4 @@
-import { __ } from "../locale";
+import { useLocalize } from "../context/localize-context";
 import { ControlPanelTemplateProps, DialogTemplateProps, EditorSettingTemplateProps, OtherSettingTemplateProps } from "./FormTemplates";
 import { useState } from "react";
 
@@ -83,6 +83,7 @@ const editorSettingFormStyles = `
 
 export const DefaultEditorSettingForm = ({ settings, fontFamily, fontSize, isLoading, errorMessage, onFontFamilyChange, onFontSizeChange }: EditorSettingTemplateProps) =>
 {
+    const __ = useLocalize();
     return (
         <div className="editor-setting-form">
             <style>{editorSettingFormStyles}</style>
@@ -115,7 +116,7 @@ export const DefaultEditorSettingForm = ({ settings, fontFamily, fontSize, isLoa
                     onChange={event => onFontFamilyChange(event.currentTarget.value)}
                 />
                 <button type="button" onClick={() => onFontFamilyChange(fontFamily)}>
-                    Apply
+                    {__("Apply", "markdown-block-editor")}
                 </button>
             </div>
 
@@ -138,6 +139,7 @@ export const DefaultEditorSettingForm = ({ settings, fontFamily, fontSize, isLoa
 
 export const DefaultOtherSettingsForm = ({ settings, recentCodeLanguages, settingOptions, updateSettings }: OtherSettingTemplateProps) =>
 {
+    const __ = useLocalize();
 
     const { frontTheme, adminTheme, monacoTheme, prismTheme, previewInterval, useSnippets } = settings;
     const { frontThemes, adminThemes, prismThemes, monacoThemes } = settingOptions;
@@ -232,12 +234,6 @@ export const DefaultOtherSettingsForm = ({ settings, recentCodeLanguages, settin
 
 
 
-const splitOptions = [
-    { value: 'code', label: 'Code' },
-    { value: 'view', label: 'View' },
-    { value: 'both', label: 'Both' },
-] as const;
-
 export const DefaultControlPanel = ( {
     maximized,
     viewMode,
@@ -248,47 +244,53 @@ export const DefaultControlPanel = ( {
     onMaximizeChanged,
     onPanelChange,
 }: ControlPanelTemplateProps ) => {
+    const __ = useLocalize();
+    const splitOptions = [
+        { value: 'code', label: __('Code', 'markdown-block-editor') },
+        { value: 'view', label: __('View', 'markdown-block-editor') },
+        { value: 'both', label: __('Both', 'markdown-block-editor') },
+    ] as const;
     return (
         <>
-            <div className="markdown-block-editor-button-group markdown-block-editor-margin-vertical">
+            <div className="markdown-editor-button-group markdown-editor-margin-vertical">
                 <button type="button" onClick={ undo }>
-                    Undo
+                    {__('Undo', 'markdown-block-editor')}
                 </button>
                 <button type="button" onClick={ redo }>
-                    Redo
+                    {__('Redo', 'markdown-block-editor')}
                 </button>
             </div>
 
-            <div className="markdown-block-editor-button-group markdown-block-editor-margin-vertical">
+            <div className="markdown-editor-button-group markdown-editor-margin-vertical">
                 <button
                     type="button"
-                    className="markdown-block-editor-button-vertical"
+                    className="markdown-editor-button-vertical"
                     onClick={ openFindDialog }
                 >
-                    Find
+                    {__('Find', 'markdown-block-editor')}
                 </button>
                 <button
                     type="button"
-                    className="markdown-block-editor-button-vertical"
+                    className="markdown-editor-button-vertical"
                     onClick={ openReplaceDialog }
                 >
-                    Replace
+                    {__('Replace', 'markdown-block-editor')}
                 </button>
             </div>
 
             <button
                 type="button"
-                className="markdown-block-editor-button-vertical markdown-block-editor-margin-vertical"
+                className="markdown-editor-button-vertical markdown-editor-margin-vertical"
                 onClick={ onMaximizeChanged }
             >
                 { maximized
-                    ? 'Restore the editor to normal size.'
-                    : 'Maximize the editor.' }
+                    ? __('Restore the editor to normal size.', 'markdown-block-editor')
+                    : __('Maximize the editor.', 'markdown-block-editor') }
             </button>
 
             <select
-                aria-label="Editor view mode"
-                className="markdown-block-editor-margin-vertical"
+                aria-label={__('Editor view mode', 'markdown-block-editor')}
+                className="markdown-editor-margin-vertical"
                 value={ viewMode }
                 onChange={ ( event ) => {
                     const selectedMode = event.currentTarget.value;
@@ -315,6 +317,7 @@ export const DefaultControlPanel = ( {
 
 export const DefaultDialogComponent = ({ label, children }: DialogTemplateProps) =>
 {
+    const __ = useLocalize();
     const [isOpenState, setIsOpenState] = useState(false);
 
     return (
@@ -334,12 +337,10 @@ export const DefaultDialogComponent = ({ label, children }: DialogTemplateProps)
                         onClick={event => event.stopPropagation()}
                     >
                         {children}
-                        <button type="button" onClick={() => { setIsOpenState(false); }}>Close</button>
+                        <button type="button" onClick={() => { setIsOpenState(false); }}>{__('Close', 'markdown-block-editor')}</button>
                     </div>
                 </div>
             )}
         </>
     );
 }
-
-

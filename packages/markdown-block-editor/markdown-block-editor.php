@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Markdown with Block Editor
  * Description:       You can edit markdown in a VSCode-like editor on the block editor.
- * Version:           0.1.5
+ * Version:           0.1.6
  * Requires at least: 6.8
  * Requires PHP:      8.0.30
  * Author:            denkikurage
@@ -20,23 +20,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'init',
 	function () {
-
 		$pdir = plugin_dir_path( __FILE__ );
 
-		$x = register_block_type( __DIR__ . '/build/kurage' );
+		$handle = 'mbe';
 
-		$handle = generate_block_asset_handle( 'denkikurage/markdown-block-editor', 'editorScript' );
+		$asset_file = include $pdir . 'build/kurage/index.asset.php';
 
-		wp_set_script_translations(
+		// block.jsonのeditorScriptから読み込まれるスクリプトを事前に登録
+		wp_register_script(
+			$handle,
+			plugins_url( 'build/kurage/index.js', __FILE__ ),
+			$asset_file['dependencies'],
+			$asset_file['version']
+		);
+
+		// ブロックを登録
+		register_block_type(
+			$pdir . '/build/kurage',
+			/** バグ。editor_scriptは無効になった。 */
+			['editorScript' => $handle]
+		);
+
+		// スクリプトの翻訳を設定
+		$r = wp_set_script_translations(
 			$handle,
 			'markdown-block-editor',
 			$pdir . 'languages'
 		);
-		
 
-		wp_localize_script($handle, 'MarkdownBlockEditor', [
-			'monacoUrl' => esc_url_raw( plugins_url( 'build/vs', __FILE__ ) )
-		]);
+		wp_localize_script(
+			$handle,
+			'MarkdownBlockEditor',
+			[
+				'monacoUrl' => esc_url_raw( plugins_url( 'build/vs', __FILE__ ) )
+			]
+		);
 	}
 );
 
@@ -338,4 +356,3 @@ add_action(
 		);
 	}
 );
-

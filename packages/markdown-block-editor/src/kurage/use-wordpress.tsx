@@ -11,28 +11,21 @@ import { IComponentViewModels } from "@kurage/markdown-react-editor";
 import { GutenMarkdownEditorComponentAdapter } from "./components/GutenMarkdownEditorComponentAdapter";
 
 
-addFilter(
-    'markdown_block_editor_create_markdown_core',
-    'kurage/markdown-block-editor',
-    (core: MarkdownCore|undefined, { appContext, configStorage }: { appContext: IAppContext; settings: ISettings; settingOptions: ISettingOptions; configStorage: IConfigurationStorage }) =>
-    {
-        return new MarkdownCore(appContext, configStorage);
-    }
-)
-
-
 
 export const createWordPressServiceContexts = ({ setAttributes }: any) =>
 {
     return useMemo(() => {
+        let services: IContextServices | undefined;
         const cs: IContextServices = 
         {
             ...createDefaultContextServices(),
+            localizedText: (text, domain) => __(text, domain ?? 'markdown-block-editor'),
             updateAttributes: setAttributes,
-            createComponentAdapter: () => new GutenMarkdownEditorComponentAdapter(),
+            createComponentAdapter: () => new GutenMarkdownEditorComponentAdapter(services?.localizedText),
         };
         
-        return applyFilters('markdown_block_editor_context_services', cs) as IContextServices|undefined;
+        services = applyFilters('markdown_block_editor_context_services', cs) as IContextServices|undefined;
+        return services;
     }, [setAttributes]);
 }
 

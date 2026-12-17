@@ -16,13 +16,14 @@
       "types": "./dist/context/index.d.ts",
       "import": "./dist/context/index.js"
     },
+    "./editor.css": "./dist/editor.css",
     "./*": {
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js"
     }
   },
   "scripts": {
-    "build": "tsc -b && cp components/editor.main.xcss dist/components/"
+    "build": "tsc -b && cp components/editor.main.xcss dist/components/ && cp editor.css dist/"
   },
   "dependencies": {
     "@kurage/markdown-core": "workspace:^",

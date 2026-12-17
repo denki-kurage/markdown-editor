@@ -1,147 +1,554 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: markdown-block-editor\n"
+"POT-Creation-Date: 2026-12-15T00:19:25+0000\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-28T22:31:55+00:00\n"
-"PO-Revision-Date: 2025-12-28T22:31:55+00:00\n"
-"Language: kr\n"
+"Language: ko_KR\n"
 
-
-#. block description
-#: build/index.js
-msgid "You can edit markdown in a VSCode-like editor on the block editor."
-msgstr "블록 편집기에서 VSCode와 유사한 편집기를 사용하여 마크다운을 편집할 수 있습니다."
-
-
-#: build/index.js
-msgid "Control Panel"
-msgstr "제어 패널"
-
-#: build/index.js
-msgid "Settings Panel"
-msgstr "설정 패널"
-
-#: build/index.js
-msgid "Loading settings information..."
-msgstr "설정 정보를 불러오는 중입니다..."
-
-#: build/index.js
-msgid "Text Update"
-msgstr "텍스트 업데이트"
-
-#: build/index.js
-msgid "Open Other Settings"
-msgstr "기타 설정 열기"
-
-#: build/index.js
-msgid "Front Theme"
-msgstr "프론트엔드 테마"
-
-#: build/index.js
-msgid "Admin Theme"
-msgstr "관리자 테마"
-
-#: build/index.js
-msgid "Monaco Editor Theme"
-msgstr "Monaco 편집기 테마"
-
-#: build/index.js
-msgid "Prism Theme"
-msgstr "Prism 테마"
-
-#: build/index.js
-msgid "This will update the options used globally, but you will need to reload the page for the changes to take effect."
-msgstr "이 설정은 전체에 적용되지만, 변경 사항을 적용하려면 페이지를 새로고침해야 합니다."
-
-#: build/index.js
-msgid "Accept"
-msgstr "확인"
-
-#: build/index.js
-msgid "Updating settings..."
-msgstr "설정을 업데이트하는 중입니다..."
-
-#: build/index.js
-msgid "Settings"
-msgstr "설정"
-
-#: build/index.js
-msgid "Font Family"
-msgstr "글꼴"
-
-#: build/index.js
-msgid "Font Size"
-msgstr "글꼴 크기"
-
-#: build/index.js
-msgid "undo"
-msgstr "실행 취소"
-
-#: build/index.js
-msgid "redo"
-msgstr "다시 실행"
-
-#: build/index.js
-msgid "find"
-msgstr "찾기"
-
-#: build/index.js
-msgid "replace"
-msgstr "바꾸기"
-
-#: build/index.js
-msgid "Restore the editor to normal size."
-msgstr "편집기를 기본 크기로 복원"
-
-#: build/index.js
-msgid "Maximize the editor."
-msgstr "편집기 최대화"
-
-#: build/index.js
-msgid "Add blog card"
-msgstr "블로그 카드 추가"
-
-#: build/index.js
-msgid "Add Image"
-msgstr "이미지 추가"
-
-#: build/index.js
-msgid "Add Blog Card"
-msgstr "블로그 카드 추가"
-
-#: build/index.js
-msgid "Add Link"
-msgstr "링크 추가"
-
-#: build/index.js
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:145 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:105
 msgid "Create a new table."
-msgstr "새 표 만들기"
+msgstr "새 표 만들기."
 
-#: build/index.js
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:185 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:138
+msgid "Insert code block for %s."
+msgstr "%s용 코드 블록 삽입."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:189 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:142
 msgid "Your code here..."
 msgstr "여기에 코드를 입력하세요..."
 
-#: build/index.js
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:215 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:160
+msgid "add image"
+msgstr "이미지 추가"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:215 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:160
+msgid "add link"
+msgstr "링크 추가"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:246 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:180
+msgid "RECENT CODE"
+msgstr "최근 코드"
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:273 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:202
 msgid "current level"
 msgstr "현재 수준"
 
-#: build/index.js
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:273 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:202
 msgid "lower level"
 msgstr "하위 수준"
 
-#: build/index.js
-msgid "Insert Heading level ${index} ${detail}."
-msgstr "제목 수준 ${index} (${detail}) 삽입"
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:280 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:209
+msgid "Insert Heading level %s (current level)."
+msgstr "제목 수준 %s 삽입(현재 수준)."
 
-#: build/index.js
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:282 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:211
+msgid "Insert Heading level %s (lower level)."
+msgstr "제목 수준 %s 삽입(하위 수준)."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:283 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:212
+msgid "Insert Heading level %s."
+msgstr "제목 수준 %s 삽입."
+
+#: markdown-editor/packages/markdown-react-editor/MonacoEditorContext.ts:348 markdown-editor/packages/markdown-react-editor/dist/MonacoEditorContext.js:257
+msgid "snippet: %s"
+msgstr "스니펫: %s"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:92 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:83 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:33
+msgid "Updating settings..."
+msgstr "설정 업데이트 중..."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:93 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:84 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:33
+msgid "Settings"
+msgstr "설정"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:97 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:84 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:37
+msgid "Font Family"
+msgstr "글꼴"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:114 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87
+msgid "Custom Font Family"
+msgstr "사용자 지정 글꼴"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:119 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:45
+msgid "Apply"
+msgstr "적용"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:124 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:87 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:52
+msgid "Font Size"
+msgstr "글꼴 크기"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:152 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:93
+msgid "Other Settings"
+msgstr "기타 설정"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:157 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:93 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:82
+msgid "Preview Interval"
+msgstr "미리보기 간격"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:170 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:90
+msgid "Front Theme"
+msgstr "프런트엔드 테마"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:182 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:97
+msgid "Admin Theme"
+msgstr "관리자 테마"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:194 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:104
+msgid "Monaco Editor Theme"
+msgstr "Monaco 편집기 테마"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:206 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:111
+msgid "Prism Theme"
+msgstr "Prism 테마"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:223 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:118
+msgid "Use Snippets"
+msgstr "스니펫 사용"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:227 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:124
+msgid ""
+"This will update the options used globally, but you will need to reload the "
+"page for the changes to take effect."
+msgstr "이 옵션은 전역 설정에 반영됩니다. 변경 사항을 적용하려면 페이지를 새로고침해야 합니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:249 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:115 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:100 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:90 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:137 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:43
+msgid "Code"
+msgstr "코드"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:250 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:101 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:138
+msgid "View"
+msgstr "보기"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:251 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:102 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:139
+msgid "Both"
+msgstr "둘 다"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:257 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Undo"
+msgstr "실행 취소"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:260 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Redo"
+msgstr "다시 실행"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:270 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Find"
+msgstr "찾기"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:277 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:104
+msgid "Replace"
+msgstr "바꾸기"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:287 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:105 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:154
+msgid "Restore the editor to normal size."
+msgstr "편집기를 기본 크기로 복원합니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:288 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:106 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:154
+msgid "Maximize the editor."
+msgstr "편집기를 최대화합니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:292 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:106
+msgid "Editor view mode"
+msgstr "편집기 보기 모드"
+
+#: markdown-editor/packages/markdown-react-editor/components/DefaultForms.tsx:340 markdown-editor/packages/markdown-react-editor/dist/components/DefaultForms.js:118
+msgid "Close"
+msgstr "닫기"
+
+#: markdown-editor/packages/markdown-react-editor/components/FormTemplates.tsx:190 markdown-editor/packages/markdown-react-editor/dist/components/FormTemplates.js:63
+msgid "Open Other Settings"
+msgstr "기타 설정 열기"
+
+#: markdown-editor/packages/markdown-react-editor/components/Loading.tsx:43 markdown-editor/packages/markdown-react-editor/dist/components/Loading.js:18
+msgid "Loading"
+msgstr "불러오는 중"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:14 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:113 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:10 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:88 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:365
+msgid "Text"
+msgstr "텍스트"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:15 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:10
+msgid "Update text"
+msgstr "텍스트 업데이트"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:23 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:17
+msgid "This heading syntax cannot be edited."
+msgstr "이 제목 구문은 편집할 수 없습니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:29 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:22
+msgid "Heading level"
+msgstr "제목 수준"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:43 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:33
+msgid "Only fenced code blocks can be edited."
+msgstr "펜스 코드 블록만 편집할 수 있습니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:48 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:38 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:123
+msgid "Language"
+msgstr "언어"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:54 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:42 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:126
+msgid "Auto"
+msgstr "자동"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:73 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:58
+msgid "Could not format the table."
+msgstr "표 형식을 지정할 수 없습니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:78 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:63
+msgid "Format table"
+msgstr "표 서식 지정"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:87 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:72
+msgid "This link or image syntax cannot be edited."
+msgstr "이 링크 또는 이미지 구문은 편집할 수 없습니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:94 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77
+msgid "Alternative text"
+msgstr "대체 텍스트"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:94 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77
+msgid "Link text"
+msgstr "링크 텍스트"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:97 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:190
+msgid "URL"
+msgstr "URL"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:98 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:77 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:195
+msgid "Title"
+msgstr "제목"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:103 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:80
+msgid "The input contains unsupported characters or the URL is empty."
+msgstr "입력에 지원되지 않는 문자가 있거나 URL이 비어 있습니다."
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:108 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:85 markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:200
+msgid "Update"
+msgstr "업데이트"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:114 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:89 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:394 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:42
+msgid "Heading"
+msgstr "제목"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:116 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:117 markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:118 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:91 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:92 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:93 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:434 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:44
+msgid "Table"
+msgstr "표"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:119 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:94 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:112 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:47
+msgid "Link"
+msgstr "링크"
+
+#: markdown-editor/packages/markdown-react-editor/components/default-text-editors.tsx:120 markdown-editor/packages/markdown-react-editor/dist/components/default-text-editors.js:95 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:111 markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:48
+msgid "Image"
+msgstr "이미지"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:28
+msgid "Add Image"
+msgstr "이미지 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:34
+msgid "Add Blog Card"
+msgstr "블로그 카드 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/AppToolbars.tsx:40
+msgid "Add Link"
+msgstr "링크 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:108 markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:180
+msgid "Type"
+msgstr "유형"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:117
+msgid "alt"
+msgstr "대체 텍스트"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:118
+msgid "title"
+msgstr "제목"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:119
+msgid "url"
+msgstr "URL"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:124
+msgid "Add"
+msgstr "추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:152
+msgid "Insert Horizontal Rule"
+msgstr "수평선 삽입"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:183
+msgid "Bulleted List"
+msgstr "글머리 기호 목록"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:184
+msgid "Numbered List"
+msgstr "번호 매기기 목록"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:190
+msgid "Length"
+msgstr "길이"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:194
+msgid "1 item"
+msgstr "항목 1개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:195
+msgid "2 items"
+msgstr "항목 2개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:196
+msgid "3 items"
+msgstr "항목 3개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:197
+msgid "4 items"
+msgstr "항목 4개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:198
+msgid "5 items"
+msgstr "항목 5개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:199
+msgid "6 items"
+msgstr "항목 6개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:200
+msgid "7 items"
+msgstr "항목 7개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:201
+msgid "8 items"
+msgstr "항목 8개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:202
+msgid "9 items"
+msgstr "항목 9개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:203
+msgid "10 items"
+msgstr "항목 10개"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:211
+msgid "Insert List"
+msgstr "목록 삽입"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:241
+msgid "Headers (comma separated)"
+msgstr "헤더(쉼표로 구분)"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:247
+msgid "Rows"
+msgstr "행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:251
+msgid "1 row"
+msgstr "1행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:252
+msgid "2 rows"
+msgstr "2행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:253
+msgid "3 rows"
+msgstr "3행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:254
+msgid "4 rows"
+msgstr "4행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:255
+msgid "5 rows"
+msgstr "5행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:256
+msgid "6 rows"
+msgstr "6행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:257
+msgid "7 rows"
+msgstr "7행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:258
+msgid "8 rows"
+msgstr "8행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:259
+msgid "9 rows"
+msgstr "9행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:260
+msgid "10 rows"
+msgstr "10행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:268
+msgid "Insert Table"
+msgstr "표 삽입"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:294
+msgid "Blockquote Text"
+msgstr "인용문 텍스트"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:304
+msgid "Insert Blockquote"
+msgstr "인용문 삽입"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:317
+msgid "Bold"
+msgstr "굵게"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:318
+msgid "Italic"
+msgstr "기울임꼴"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:319
+msgid "Strikethrough"
+msgstr "취소선"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:336
+msgid "Text to Decorate"
+msgstr "서식을 적용할 텍스트"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:344
+msgid "Insert"
+msgstr "삽입"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:345
+msgid "Syntax"
+msgstr "구문"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:346
+msgid "Preview"
+msgstr "미리보기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:395
+msgid "Create a heading"
+msgstr "제목 만들기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:413
+msgid "Link or Image"
+msgstr "링크 또는 이미지"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:414
+msgid "Insert a link or image"
+msgstr "링크 또는 이미지 삽입"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:420
+msgid "Horizontal Rule"
+msgstr "수평선"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:421
+msgid "Add a horizontal rule"
+msgstr "수평선 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:427
+msgid "List"
+msgstr "목록"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:428
+msgid "Create a list"
+msgstr "목록 만들기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:435
+msgid "Create a table"
+msgstr "표 만들기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:441
+msgid "Blockquote"
+msgstr "인용문"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:442
+msgid "Add a blockquote"
+msgstr "인용문 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:448
+msgid "Decorate"
+msgstr "꾸미기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/BeginnerAssist.tsx:449
+msgid "Decorate text with bold or italic"
+msgstr "텍스트를 굵게 또는 기울임꼴로 꾸미기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:144
+msgid "undo"
+msgstr "실행 취소"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:145
+msgid "redo"
+msgstr "다시 실행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:149
+msgid "find"
+msgstr "찾기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenEditorSettings.tsx:150
+msgid "replace"
+msgstr "바꾸기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:41
+msgid "Text Editor"
+msgstr "텍스트 편집기"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:45
+msgid "Table Row"
+msgstr "표 행"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/GutenMarkdownEditorComponentAdapter.tsx:46
+msgid "Table Cell"
+msgstr "표 셀"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:43
+msgid "title or url is empty"
+msgstr "제목 또는 URL이 비어 있음"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:53
+msgid "blog card load error"
+msgstr "블로그 카드 로드 오류"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/BlogCardGenerator.tsx:68
+msgid "Add blog card"
+msgstr "블로그 카드 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/ImageUploadEditor.tsx:85
+msgid "Add as WordPress"
+msgstr "WordPress로 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/ImageUploadEditor.tsx:88
+msgid "Add as Markdown"
+msgstr "Markdown으로 추가"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/dialogs/LinkEditor.tsx:29
+msgid "Accept"
+msgstr "수락"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:26
+msgid "Text Update"
+msgstr "텍스트 업데이트"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:71
 msgid "format table"
 msgstr "표 서식 지정"
 
-#: build/index.js
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:95
 msgid "Heading Level"
 msgstr "제목 수준"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/components/token-editors.tsx:185
+msgid "Link Text"
+msgstr "링크 텍스트"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:42
+msgid "Context Services loading"
+msgstr "컨텍스트 서비스 로딩 중"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:106
+msgid "Control Panel"
+msgstr "제어판"
+
+#: markdown-editor/packages/markdown-block-editor/src/kurage/edit.tsx:109
+msgid "Settings Panel"
+msgstr "설정 패널"

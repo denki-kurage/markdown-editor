@@ -5,5 +5,5 @@ export * from './markdown-token-context';
 export * from './markdown-editor-component-adapter';
 export * from './context-providers';
 export * from './context-service';
-
+export * from './localize-context';
 

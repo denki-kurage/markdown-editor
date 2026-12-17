@@ -7,7 +7,7 @@ export const TOKEN_EXPLORER = 'markdown_block_editor_.Core.TokenExplorer';
 
 export const ExtensionSettings = ({ extensionContexts }: ExtensionSettingsProps) =>
 {
-    const { coreContext } = extensionContexts;
+    const { coreContext, localize } = extensionContexts;
     const { configurationStorage, coreSession } = coreContext;
     const { markdownCore } = coreSession!;
 
@@ -23,23 +23,23 @@ export const ExtensionSettings = ({ extensionContexts }: ExtensionSettingsProps)
 
     return (
         <>
-            <h2>Extension Settings</h2>
+            <h2>{localize('Extension Settings', 'markdown-block-editor-extensions')}</h2>
 
             <CheckboxControl
-                label="Enabled Token Explorer"
+                label={localize('Enabled Token Explorer', 'markdown-block-editor-extensions')}
                 checked={tokenEditor.getValue()}
                 onChange={c => c ? tokenEditor.on() : tokenEditor.off()}
                 />
             
             
             <CheckboxControl
-                label="Enabled Auto Table Formatter"
+                label={localize('Enabled Auto Table Formatter', 'markdown-block-editor-extensions')}
                 checked={autoFormatter.getValue()}
                 onChange={c => c ? autoFormatter.on() : autoFormatter.off()}
                 />
             
             <CheckboxControl
-                label="Enabled Table Decoration"
+                label={localize('Enabled Table Decoration', 'markdown-block-editor-extensions')}
                 checked={decorator.getValue()}
                 onChange={c => c ? decorator.on() : decorator.off()}
                 />

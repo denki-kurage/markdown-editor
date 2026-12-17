@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "denkikurage/markdown-block-editor",
-	"version": "0.1.0",
+	"version": "0.1.6",
 	"title": "Markdown with Block Editor",
 	"category": "text",
 	"icon": "smile",
-	"keywords": ["markdown", "vscode"],
+	"keywords": ["markdown", "vscode", "Classic Editor"],
 	"description": "You can edit markdown in a VSCode-like editor on the block editor.",
 	"example": {},
 	"supports": {

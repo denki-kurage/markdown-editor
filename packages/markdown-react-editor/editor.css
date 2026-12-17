@@ -1,0 +1,54 @@
+.markdown-editor-scroll-commands-panel {
+  padding: .5em;
+}
+
+.markdown-editor-scroll-commands-panel .markdown-editor-scroll-command-item {
+  width: 100%;
+  overflow: hidden;
+  margin: .2em;
+}
+
+.markdown-editor-split-panel {
+  display: flex;
+}
+
+.markdown-editor-width-panel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.markdown-editor-width-panel > div,
+.markdown-editor-width-panel section {
+  height: 100%;
+}
+
+.markdown-editor-content table {
+  width: 100%;
+}
+
+.markdown-editor-button-group {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.markdown-editor-button-group > button {
+  flex: 1;
+  margin: .1rem;
+  text-align: center;
+}
+
+.markdown-editor-margin-vertical {
+  margin: .3em 0;
+}
+
+.markdown-editor-button-vertical {
+  margin: .3em 0;
+  width: 100%;
+}
+
+.markdown-editor-command-inspector {
+  max-height: 40em;
+  overflow: auto;
+}

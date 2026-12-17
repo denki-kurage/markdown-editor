@@ -2,13 +2,13 @@
 import { LinkControl } from "@wordpress/block-editor";
 import { Button } from "@wordpress/components";
 import { useState } from "@wordpress/element";
-import { __ } from "@wordpress/i18n";
-import { useMarkdownCoreInstance } from "@kurage/markdown-react-editor";
+import { useMarkdownCoreInstance, useTranslator } from "@kurage/markdown-react-editor";
 
 
 
 export const LinkEditor = ({ onExecuted }: any) =>
 {
+    const __ = useTranslator();
     const markdownCore = useMarkdownCoreInstance();
     const [link, setLink] = useState<{ url: string; title: string } | null>(null);
 

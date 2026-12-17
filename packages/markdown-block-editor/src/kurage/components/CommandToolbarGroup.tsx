@@ -20,6 +20,8 @@ const toIcon = (item: ICommandItem) =>
 export const CommandToolbarGroup = ({ root }: CommandToolbarProps) =>
 {
 
+	console.log("============================================");
+	console.log(root);
 	const groupChildren = root.children ?? [];
 	const buttons = groupChildren.map(item => {
 		if(item.children?.length)

@@ -1,4 +1,4 @@
-import { AddBlogCardCommand, AddImageCommand, BoldCommand, ICommandItem, SelectCommand } from "./commands";
+import { AddBlogCardCommand, AddImageCommand, BoldCommand, ICommandItem, IRootCommandItem, SelectCommand } from "./commands";
 import { EventCollection, IConfigurationStorage, IDisposable } from "./component-model";
 import { IAppContext } from "./IAppContext";
 import { ICommandsMapRoot } from "./component-model/ICommandsMap";
@@ -83,7 +83,7 @@ export class MarkdownCore implements ICommandsMapRoot, IDisposable, IMarkdownEve
 
 
 
-	public getCommandsMap(): ICommandItem
+	public getCommandsMap(): IRootCommandItem
 	{
 		return this.commands;
 	}

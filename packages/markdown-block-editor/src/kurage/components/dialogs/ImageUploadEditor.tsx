@@ -3,7 +3,7 @@ import { MediaPlaceholder } from '@wordpress/block-editor';
 import { Button } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { useState } from "@wordpress/element";
-import { useMarkdownCoreInstance } from '@kurage/markdown-react-editor';
+import { useMarkdownCoreInstance, useTranslator } from '@kurage/markdown-react-editor';
 
 
 
@@ -30,6 +30,7 @@ const getDetails = (details: any, sizeType: string) =>
 }
 const ImageUploadEditor = ({ onExecuted }: { onExecuted: () => void}) =>
 {
+    const __ = useTranslator();
     const [imageId, setImageId] = useState<number|undefined>(undefined);
     const markdownCore = useMarkdownCoreInstance();
     
@@ -81,10 +82,10 @@ const ImageUploadEditor = ({ onExecuted }: { onExecuted: () => void}) =>
 
             <div style={{ marginTop: '1em', padding: '.5em 0' }}>
                 <Button className="markdown-block-editor-button-vertical" disabled={imageId === undefined} variant="primary" onClick={() => addImage('figure')}>
-                    WordPress方式で追加する
+                    {__('Add as WordPress', 'markdown-block-editor')}
                 </Button>
                 <Button className="markdown-block-editor-button-vertical" disabled={imageId === undefined} variant="primary" onClick={() => addImage('markdown')}>
-                    Markdown方式で追加する
+                    {__('Add as Markdown', 'markdown-block-editor')}
                 </Button>
             </div>
 
@@ -94,4 +95,3 @@ const ImageUploadEditor = ({ onExecuted }: { onExecuted: () => void}) =>
 
 
 export default ImageUploadEditor;
-

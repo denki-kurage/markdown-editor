@@ -1,4 +1,5 @@
 import { IAppContext, ISnippet } from "@kurage/markdown-core";
+import type { IMarkdownViewerCallbacks } from "./MarkdownViewer";
 
 export type MarkdownEditorComponentProps =
 {
@@ -14,9 +15,9 @@ export interface MarkdownViewerProps
 {
     markdown: string;
     setWindow: (win: Window) => void;
+    callbacks?: IMarkdownViewerCallbacks;
 }
 
 export type MarkdownViewerComponent = (props: MarkdownViewerProps) => JSX.Element;
-
 
 
