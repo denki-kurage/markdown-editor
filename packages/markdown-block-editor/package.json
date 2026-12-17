@@ -1,6 +1,6 @@
 {
 	"name": "@kurage/markdown-block-editor",
-	"version": "0.1.7",
+	"version": "0.1.8",
 	"description": "Example block scaffolded with Create Block tool.",
 	"author": "The WordPress Contributors",
 	"license": "GPL-2.0-or-later",

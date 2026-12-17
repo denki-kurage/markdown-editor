@@ -11,7 +11,7 @@ To release:
 1. Commit the workflow, build inputs, and all intended PO catalogs in this
    repository. Confirm the plugin version, block version, package version,
    `Stable tag`, and readme changelog agree.
-2. Push a Git tag such as `v0.1.7` pointing to that commit. The workflow must
+2. Push a Git tag such as `0.1.8` pointing to that commit. The workflow must
    also exist on the repository's default branch for manual runs to appear.
 3. In GitHub Actions, run **WordPress plugin checks and release** and select
    that tag in the branch/tag selector. Leave **dry run** enabled initially.

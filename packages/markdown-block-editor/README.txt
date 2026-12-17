@@ -2,7 +2,7 @@
 Contributors: denkikurage
 Tags: markdown, vscode
 Tested up to: 7.2
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.8
@@ -78,6 +78,9 @@ This software uses the following packages:
 
 
 == Changelog ==
+
+= 0.1.8 =
+* Remove references to unavailable frontend assets.
 
 = 0.1.7 =
 * Tested compatibility with WordPress 7.2.
